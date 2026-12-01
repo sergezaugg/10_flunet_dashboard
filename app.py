@@ -8,13 +8,8 @@ import pandas as pd
 import streamlit as st
 from streamlit import session_state as ss
 from pathlib import Path
-# from src.utils_preproc import download_flunet_data
-# from src.utils_preproc import preprocess_flunet_data, get_latest_date_per_group
-# from src.utils_preproc import compute_recent_slope, compute_recent_level, combine_bl_and_slope_summaries
 from flunet_preproc import download_flunet_data, prepare_flunet_data
 from config import FLUNET_DATA_URL
-
-
 
 #------------------------------
 # prepare app 
@@ -35,7 +30,6 @@ pd.set_option('display.max_rows', 500)
 # Cache of download_flunet_data() cleared on 'refresh', triggering re-run of data prep
 if "df_data" not in ss:
 
-
     param_li = {
         "max_countries_in_plots" : 20,
         "nw_global" : 6, # weeks from ref to be used for stats 
@@ -55,8 +49,6 @@ if "df_data" not in ss:
         "time_range_stats" : 6
     }
 
-
-    
 
     #------------------------------
     # initialize session state (constant values)
@@ -82,32 +74,22 @@ if "df_data" not in ss:
     # download and pre-process (do once)
     df_dat, ss.ts_download, ss.sha256_download, ss.dl_status = download_flunet_data(FLUNET_DATA_URL = FLUNET_DATA_URL)
     ss.ts_today = ss.ts_download
-
     prep_li = prepare_flunet_data(df_dat, par = param_li, ts_today = ss.ts_download)
     # prep_li.keys()
     
     # ----------------------------------
-    ss.df_data = prep_li['df_data']
-
     # initialize data dependent objects in ss
+    ss.df_data = prep_li['df_data']
     ss.df_latest_data = prep_li['df_latest_data']
-
     # (1) advanced pre-processing (Slope)
     ss.df_trace_ma = prep_li['df_trace_ma']
     ss.trace_x_range_ma = prep_li['trace_x_range_ma']
     ss.stats_x_range_ma = prep_li['stats_x_range_ma']
-
     ss.df_trace_bl = prep_li['df_trace_bl']
     ss.trace_x_range_bl = prep_li['trace_x_range_bl']
     ss.stats_x_range_bl = prep_li['trace_x_range_bl']
-
     # (3) combine bl and slope summaries
     ss.df_metri_merged = prep_li['df_metri_merged']
-
-   
-
-
-
 
     #------------------------------
     # put data-dependent values into ss
@@ -168,7 +150,6 @@ p04 = st.Page("pages/page_slop_geo.py", title="Trend")
 p05 = st.Page("pages/page_burd_geo.py", title="Burden")
 p06 = st.Page("pages/page_traces.py", title="History")
 p07 = st.Page("pages/page_ab_type.py", title="Type A vs B")
-# p08a = st.Page("pages/page_play.py", title="Interactive illustration")
 p08b = st.Page("pages/page_method.py", title="Methods")
 p10 = st.Page("pages/page_info.py", title="Info", visibility="hidden")
 p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="hidden")
@@ -180,7 +161,7 @@ pages = {
     "Metrics Rank": [p02, p03],
     "Metrics Map":  [p04, p05],
     "Explore":      [p06, p07],
-    "Methods":      [p08b, p13], #, p08a],
+    "Methods":      [p08b, p13], 
     "About":        [p10],
     "Disclaimer":   [p11],
     "More":         [p12],

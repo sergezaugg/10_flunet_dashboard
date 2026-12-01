@@ -7,8 +7,20 @@ import streamlit as st
 from streamlit import session_state as ss
 from src.utils_pages import filter_a_data_source, filter_a_country
 import plotly.express as px
-from src.utils_preproc import keep_n_most_recent_weeks_2
 import numpy as np
+import pandas as pd
+
+
+
+@st.cache_data()
+def keep_n_most_recent_weeks_2(df, ref_date, keep_n_weeks):
+    """ keep only n most recent weeks with respect to values in current df"""
+    cutoff_week = ref_date - pd.Timedelta(weeks=keep_n_weeks, days=1)
+    df = df[df["ISO_WEEKSTARTDATE"] > cutoff_week]
+    # return time range 
+    xrange = [ref_date - pd.Timedelta(weeks=keep_n_weeks, days=1), ref_date]
+    return df, xrange
+
 
 # build control items in sidebar
 indx = int(np.where(ss.ALL_COUNTRIES == "CHE")[0][0])
