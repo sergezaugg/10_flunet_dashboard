@@ -168,7 +168,7 @@ p04 = st.Page("pages/page_slop_geo.py", title="Trend")
 p05 = st.Page("pages/page_burd_geo.py", title="Burden")
 p06 = st.Page("pages/page_traces.py", title="History")
 p07 = st.Page("pages/page_ab_type.py", title="Type A vs B")
-p08a = st.Page("pages/page_play.py", title="Interactive illustration")
+# p08a = st.Page("pages/page_play.py", title="Interactive illustration")
 p08b = st.Page("pages/page_method.py", title="Methods")
 p10 = st.Page("pages/page_info.py", title="Info", visibility="hidden")
 p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="hidden")
@@ -180,7 +180,7 @@ pages = {
     "Metrics Rank": [p02, p03],
     "Metrics Map":  [p04, p05],
     "Explore":      [p06, p07],
-    "Methods":      [p08b, p13, p08a],
+    "Methods":      [p08b, p13], #, p08a],
     "About":        [p10],
     "Disclaimer":   [p11],
     "More":         [p12],

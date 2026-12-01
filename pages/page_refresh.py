@@ -5,7 +5,7 @@
 
 from streamlit import session_state as ss
 import streamlit as st
-from src.utils_preproc import download_flunet_data
+# from src.utils_preproc import download_flunet_data
 
 
 # with st.sidebar:
@@ -20,5 +20,5 @@ with c1:
         with st.container(border=True, height = 400):    
             if st.button("🔄 Refresh data"):
                 del ss["df_data"]
-                download_flunet_data.clear()
+                # download_flunet_data.clear()
                 st.rerun()
