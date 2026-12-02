@@ -160,8 +160,9 @@ def make_mini_trace_baseline(row, height_row, df_for_trace, trace_x_range, stats
         fig.add_hline(y=row['INF_ALL_BASELINE'], line_width=1, line_dash="dot", line_color="green")
         fig.add_hrect(y0=0.0, y1=row['INF_ALL_BASELINE'], fillcolor="pink", opacity=0.10, line_width=0, layer="below")
         fig.add_vline(x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red")
+
         fig.add_vrect(x0=trace_x_range[0], x1=stats_x_range[0], fillcolor="pink", opacity=0.10, line_width=0, layer="below")
-        # st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+
         st.plotly_chart(fig, use_container_width=True, config={"staticPlot": True})
 
        
