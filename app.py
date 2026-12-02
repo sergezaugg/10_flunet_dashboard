@@ -177,7 +177,7 @@ with st.sidebar:
 
 pg = st.navigation(pages, position="top")
 
-trythis("oh nooooo, i am a bug !")
+# trythis("oh nooooo, i am a bug !")
 
 pg.run()
 
