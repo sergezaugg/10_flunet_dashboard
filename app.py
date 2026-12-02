@@ -2,14 +2,19 @@
 # Author : Serge Zaugg
 # Description : Main streamlit entry point
 # run locally : streamlit run stmain.py
+# pip install --upgrade git+https://github.com/sergezaugg/10_flunet_preprocessing.git@main
 #--------------------
 
 import pandas as pd
 import streamlit as st
 from streamlit import session_state as ss
 from pathlib import Path
-from flunet_preproc import download_flunet_data, prepare_flunet_data
+# from flunet_preproc import download_flunet_data, prepare_flunet_data
+from flunet_cached import download_flunet_data, prepare_flunet_data
 from config import FLUNET_DATA_URL
+
+download_flunet_data = st.cache_data(download_flunet_data)
+prepare_flunet_data = st.cache_data(prepare_flunet_data)
 
 #------------------------------
 # prepare app 
@@ -20,7 +25,7 @@ css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
 # beta info top-left, v & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html("""<div class="app-label">v0.11.5-β<br>© 2026 Serge Zaugg</div>""")
+st.html("""<div class="app-label">v0.12.0-β<br>© 2026 Serge Zaugg</div>""")
 st.logo(image='pics/z_logo_red.png', size="large", link="https://github.com/sergezaugg")
 pd.set_option('display.max_rows', 500)
 

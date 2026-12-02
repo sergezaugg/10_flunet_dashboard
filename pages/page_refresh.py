@@ -5,6 +5,7 @@
 
 from streamlit import session_state as ss
 import streamlit as st
+from flunet_cached import download_flunet_data, prepare_flunet_data
 
 c1, c2 = st.columns([15, 50])
 with c1:
@@ -14,5 +15,5 @@ with c1:
         with st.container(border=True, height = 400):    
             if st.button("🔄 Refresh data"):
                 del ss["df_data"]
-                # download_flunet_data.clear()
+                download_flunet_data.clear()
                 st.rerun()
