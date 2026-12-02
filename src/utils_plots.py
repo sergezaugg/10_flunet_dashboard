@@ -262,6 +262,8 @@ def make_geo_map(df, var, colormap, height, range_color, legend_title, proj = "m
         coloraxis_colorbar=bar_dict,
     )
 
+    fig.update_yaxes(fixedrange=True)
+
     return fig
 
 
