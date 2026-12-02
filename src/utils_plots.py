@@ -128,7 +128,7 @@ def make_mini_trace_slope(row, height_row, df_for_trace, xrange, stats_x_range):
     return fig
 
 @st.cache_data
-def make_metric_items_baseline(row, height_row, time_range_stats):
+def make_metric_items_baseline(row, height_row):
     with st.container(border= True, height = height_row):
         st.markdown(
             f"<span style='font-size:15px'>{row['COUNTRY']} </span>"
