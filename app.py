@@ -47,7 +47,7 @@ if "df_data" not in ss:
         "mad_factor" : 0.5,
         "tol_thld" : 10, # 10
         "na_thld" : 0.40, # tolerance for prop NAs 
-        "time_range_trace" : 24,
+        "time_range_trace" : 20,
         "time_range_stats" : 6
     }
 
@@ -99,7 +99,7 @@ if "df_data" not in ss:
     ss.stats_x_range_ma = prep_li['stats_x_range_ma']
     ss.df_trace_bl = prep_li['df_trace_bl']
     ss.trace_x_range_bl = prep_li['trace_x_range_bl']
-    ss.stats_x_range_bl = prep_li['trace_x_range_bl']
+    ss.stats_x_range_bl = prep_li['stats_x_range_bl']
     # (3) combine bl and slope summaries
     ss.df_metri_merged = prep_li['df_metri_merged']
 
