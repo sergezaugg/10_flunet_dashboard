@@ -35,53 +35,42 @@ pd.set_option('display.max_rows', 500)
 if "df_data" not in ss:
 
     param_li = {
-        "nw_global" : 6, # weeks from ref to be used for stats 
         # (1) advanced pre-processing (slope / percent change)
-        "nw_ma" : 20, # 15
+        "time_range_trace_ma" : 20, # 15
+        "time_range_stats_ma" : 6, 
         "ma_bin_size" : 3, # 4
         "ma_degree" : 1,
-        "nw_slo" : 6, 
         # (2) advanced pre-processing (burden / above Baseline)
-        "time_range_basli" : 52*4,
+        "time_range_basli_bl" : 52*4,
+        "time_range_trace_bl" : 20,
+        "time_range_stats_bl" : 6,
         "quantile_val" : 0.50, # 0.65 # originally 0.65
         "mad_factor" : 0.5,
         "tol_thld" : 10, # 10
         "na_thld" : 0.40, # tolerance for prop NAs 
-        "time_range_trace" : 20,
-        "time_range_stats" : 6
     }
-
 
     #------------------------------
     # initialize session state (constant values)
     ss.max_countries_in_plots = 20
     ss.top_n = 5 # how much to show in 'top' pages
-
-    ss.nw_global = param_li["nw_global"] 
+    ss.nw_global = 6
 
     # (1) advanced pre-processing (slope / percent change)
-    ss.nw_ma = param_li["nw_ma"] 
+    ss.nw_ma = param_li["time_range_trace_ma"] 
+    ss.nw_slo = param_li["time_range_stats_ma"]
     ss.ma_bin_size = param_li["ma_bin_size"] 
     ss.ma_degree = param_li["ma_degree"] 
-    ss.nw_slo = param_li["nw_global"]
 
     # (2) advanced pre-processing (burden / above Baseline)
-    ss.time_range_basli = param_li["time_range_basli"] 
+    ss.time_range_basli = param_li["time_range_basli_bl"] 
+    ss.time_range_trace = param_li["time_range_trace_bl"]   
+    ss.time_range_stats = param_li["time_range_stats_bl"] 
     ss.quantile_val = param_li["quantile_val"]   
     ss.mad_factor = param_li["mad_factor"]   
     ss.tol_thld = param_li["tol_thld"]   
     ss.na_thld = param_li["na_thld"]   
-    ss.time_range_trace = param_li["time_range_trace"]   
-    ss.time_range_stats = param_li["nw_global"] 
-
-
-
-
-
-
-
-
-
+   
     #------------------------------
     # download and pre-process (do once)
     df_dat, ss.ts_download, ss.sha256_download, ss.dl_status = download_flunet_data(FLUNET_DATA_URL = FLUNET_DATA_URL)
