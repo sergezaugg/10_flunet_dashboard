@@ -9,7 +9,6 @@ import pandas as pd
 import streamlit as st
 from streamlit import session_state as ss
 from pathlib import Path
-# from flunet_preproc import download_flunet_data, prepare_flunet_data
 from flunet_cached import download_flunet_data, prepare_flunet_data
 from config import FLUNET_DATA_URL
 
@@ -36,9 +35,7 @@ pd.set_option('display.max_rows', 500)
 if "df_data" not in ss:
 
     param_li = {
-        "max_countries_in_plots" : 20,
         "nw_global" : 6, # weeks from ref to be used for stats 
-        "top_n" : 5, # how much to show in 'top' pages
         # (1) advanced pre-processing (slope / percent change)
         "nw_ma" : 20, # 15
         "ma_bin_size" : 3, # 4
@@ -58,22 +55,32 @@ if "df_data" not in ss:
     #------------------------------
     # initialize session state (constant values)
     ss.max_countries_in_plots = 20
-    ss.nw_global = 6 # weeks from ref to be used for stats 
     ss.top_n = 5 # how much to show in 'top' pages
-    # ss.nw_for_demo = 52*4
+
+    ss.nw_global = param_li["nw_global"] 
+
     # (1) advanced pre-processing (slope / percent change)
-    ss.nw_ma = 20 # 15
-    ss.ma_bin_size = 3 # 4
-    ss.ma_degree = 1
-    ss.nw_slo = ss.nw_global 
+    ss.nw_ma = param_li["nw_ma"] 
+    ss.ma_bin_size = param_li["ma_bin_size"] 
+    ss.ma_degree = param_li["ma_degree"] 
+    ss.nw_slo = param_li["nw_global"]
+
     # (2) advanced pre-processing (burden / above Baseline)
-    ss.time_range_basli = 52*4
-    ss.quantile_val = 0.50 # 0.65 # originally 0.65
-    ss.mad_factor = 0.5
-    ss.tol_thld = 10 # 10
-    ss.na_thld = 0.40 # tolerance for prop NAs 
-    ss.time_range_trace = 24
-    ss.time_range_stats = ss.nw_global
+    ss.time_range_basli = param_li["time_range_basli"] 
+    ss.quantile_val = param_li["quantile_val"]   
+    ss.mad_factor = param_li["mad_factor"]   
+    ss.tol_thld = param_li["tol_thld"]   
+    ss.na_thld = param_li["na_thld"]   
+    ss.time_range_trace = param_li["time_range_trace"]   
+    ss.time_range_stats = param_li["nw_global"] 
+
+
+
+
+
+
+
+
 
     #------------------------------
     # download and pre-process (do once)
