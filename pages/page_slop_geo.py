@@ -49,7 +49,7 @@ if sel_source == "COMBINED":
     df_dat_map = df_dat03
 
 
-fig_geo = make_geo_map(df_dat_map, "PERC_CHANGE", sel_colormap, height = 370, range_color = [-55,55], legend_title = "Trend (Percent change)" ) 
+fig_geo = make_geo_map(df_dat_map, "PERC_CHANGE", sel_colormap, height = 360, range_color = [-55,55], legend_title = "Trend (Percent change)") 
 if df_dat_map.shape[0] > 0:
     fig_bar = make_bar_plot_pages_10_13(df_dat_map, xvar = "PERC_CHANGE", xlabel = "Trend (Percent change)", height = 300, 
         colormap = sel_colormap, range_color = [-55,55])
@@ -57,7 +57,7 @@ if df_dat_map.shape[0] > 0:
 c0, c1 = st.columns([30, 8])
 with c0:
     with st.container(border=True, height = 400):
-        st.plotly_chart(fig_geo, use_container_width=True)
+        st.plotly_chart(fig_geo, use_container_width=True, config={"scrollZoom": True, "displayModeBar": False,},)
 with c0:
     with st.container(border=True, height = 350):
         if df_dat_map.shape[0] > 0:

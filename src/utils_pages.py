@@ -7,11 +7,6 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 import streamlit as st
-# from config import FLUNET_DATA_URL, FLUNET_META_URL
-# import requests
-# from io import BytesIO
-# from datetime import datetime
-# import hashlib
 
 @st.cache_data() # filter_data
 def filter_data_region(df, who_regions = ['EUR'], fse_regions = ['aa'], itz_regions = ['bb']):
@@ -52,10 +47,6 @@ def select_top_n_highest_slope(df, n, sorting_var):
     df = df.sort_values(sorting_var, ascending=False)
     df = df.iloc[0:n].reset_index(drop=True) 
     return df
-
-
-
-
 
 @st.cache_data
 def prepre_for_pages_10_13(df, xvar):
@@ -98,15 +89,6 @@ def rm_if_stat_na_per_source(df_dat00, df_dat01, df_dat02, df_dat03, xvar):
     dat_info = dat_info.drop(dat_info.index[dat_info["SOURCE"] == "SOURCE"][0]).reset_index(drop=True)
 
     return df_dat00, df_dat01, df_dat02, df_dat03, dat_info
-
-
-
-
-
-
-
-
-
 
 @st.cache_data
 def det_regions(x, t):

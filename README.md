@@ -14,6 +14,7 @@
 - Python 3.12 
 - Streamlit 1.64.0
 - Plotly 7.1.0
+- github.com/sergezaugg/10_flunet_preprocessing
 
 ### Dependencies Data Source
 - FluNet API (`https://xmart-api-public.who.int/FLUMART/VIW_FNT?$format=csv`)

@@ -48,7 +48,7 @@ if sel_source == "NOTDEFINED":
 if sel_source == "COMBINED":
     df_dat_map = df_dat03
 
-fig_geo = make_geo_map(df_dat_map, "REL_BURDEN", sel_colormap, height = 370, range_color = [0.0, 2.0], legend_title = "Relative Burden") 
+fig_geo = make_geo_map(df_dat_map, "REL_BURDEN", sel_colormap, height = 360, range_color = [0.0, 2.0], legend_title = "Relative Burden") 
 if df_dat_map.shape[0] > 0:
     fig_bar = make_bar_plot_pages_10_13(df_dat_map, xvar = "REL_BURDEN", xlabel = "Relative Burden", height = 300, 
     colormap = sel_colormap, range_color = [0,5],)
@@ -56,7 +56,7 @@ if df_dat_map.shape[0] > 0:
 c0, c1 = st.columns([30, 8])
 with c0:
     with st.container(border=True, height = 400):
-        st.plotly_chart(fig_geo, use_container_width=True)
+        st.plotly_chart(fig_geo, use_container_width=True, config={"scrollZoom": True, "displayModeBar": False,},)
 with c0:
     with st.container(border=True, height = 350):
         if df_dat_map.shape[0] > 0:

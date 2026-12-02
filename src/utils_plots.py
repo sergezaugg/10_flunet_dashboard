@@ -111,17 +111,14 @@ def make_mini_trace_slope(row, height_row, df_for_trace, xrange, stats_x_range):
         x = 'ISO_WEEKSTARTDATE', 
         y = 'INF_MA', 
         height = int(0.75*height_row), 
-        # markers = True,
         color_discrete_sequence=[cc["traces"]["basic"]],
         )
     # # plot latest vals (used to compute slope) in another color 
     dfb = df_subset[df_subset['ISO_WEEKSTARTDATE'] > stats_x_range[0]]
     fig.update_xaxes(showticklabels=False)
     fig.add_scatter(x=dfb["ISO_WEEKSTARTDATE"],y=dfb["INF_MA"],
-        # mode="lines+markers",
         mode="lines",
         line=dict(color = cc["traces"]["hot"]), 
-        # marker=dict(color=  cc["traces"]["hot"]), 
         showlegend=False)
     fig.add_hline(y=row['INF_ALL_BASELINE'], line_width=1, line_dash="dot", line_color="green")
     fig.add_vline(x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red")
@@ -131,7 +128,7 @@ def make_mini_trace_slope(row, height_row, df_for_trace, xrange, stats_x_range):
     return fig
 
 @st.cache_data
-def make_metric_items_baseline(row, height_row, time_range_stats):
+def make_metric_items_baseline(row, height_row):
     with st.container(border= True, height = height_row):
         st.markdown(
             f"<span style='font-size:15px'>{row['COUNTRY']} </span>"
@@ -151,17 +148,20 @@ def make_mini_trace_baseline(row, height_row, df_for_trace, trace_x_range, stats
             x = 'ISO_WEEKSTARTDATE', 
             y = 'INF_ALL', 
             height = int(0.75*height_row), 
-            # markers = True,
             color_discrete_sequence=[cc["traces"]["basic"]],
         )
+        dfb = df_subset[df_subset['ISO_WEEKSTARTDATE'] > stats_x_range[0]]
+        fig.add_scatter(x=dfb["ISO_WEEKSTARTDATE"],y=dfb["INF_ALL"],
+            mode="lines",
+            line=dict(color = cc["traces"]["hot"]), 
+            showlegend=False)
         fig.update_layout(margin=dict(l=10, r=15, t=10, b=10), xaxis_title=None, yaxis_title=None)
         fig.update_xaxes(showline = True, linewidth=0.8, mirror=True, range=trace_x_range)
         fig.update_yaxes(showline = True, linewidth=0.8, mirror=True, rangemode="tozero",)
         fig.add_hline(y=row['INF_ALL_BASELINE'], line_width=1, line_dash="dot", line_color="green")
         fig.add_hrect(y0=0.0, y1=row['INF_ALL_BASELINE'], fillcolor="pink", opacity=0.10, line_width=0, layer="below")
         fig.add_vline(x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red")
-        fig.add_vrect(x0=trace_x_range[0], x1=stats_x_range[0], fillcolor="pink", opacity=0.10, line_width=0, layer="below")
-        # st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+
         st.plotly_chart(fig, use_container_width=True, config={"staticPlot": True})
 
        
@@ -261,6 +261,8 @@ def make_geo_map(df, var, colormap, height, range_color, legend_title, proj = "m
         plot_bgcolor="black",
         coloraxis_colorbar=bar_dict,
     )
+
+    fig.update_yaxes(fixedrange=True)
 
     return fig
 

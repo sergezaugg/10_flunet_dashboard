@@ -14,7 +14,6 @@ from src.utils_plots import make_geo_map, make_per_source_strip_plot
 
 with st.sidebar:
     st.markdown(f""":primary[Countries with highest burden]""")
-    # st.divider()
     all_recent_dates = pd.Series(ss.df_metri_merged["ISO_WEEKSTARTDATE"].unique()).sort_values()
     sel_data_source = st.radio(label = "Data Source", options = ["COMBINED", "SENTINEL", "NONSENTINEL", "NOTDEFINED"], index=0, key="k_abcvbfg_02")
     sel_top_n = st.select_slider("Top N to Display", options=[10,20,30], value = 20, key = "k_burd_top_n")
@@ -58,7 +57,7 @@ with m0:
         for i, row in df_metri.iterrows():
             c_metric, c_plot = col_pairs[i % 2]
             with c_metric:
-                make_metric_items_baseline(row, rowheight, ss.time_range_stats)
+                make_metric_items_baseline(row, rowheight)
             with c_plot:
                 make_mini_trace_baseline(row, rowheight, df_trace, ss.trace_x_range_bl, ss.stats_x_range_bl) 
     st.caption("Tip: Scroll down to see more")

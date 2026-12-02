@@ -1,3 +1,6 @@
 pandas==3.0.6
 plotly==7.1.0
 streamlit==1.64.0
+git+https://github.com/sergezaugg/10_flunet_preprocessing.git@main
+
+

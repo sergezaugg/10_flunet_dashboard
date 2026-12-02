@@ -32,7 +32,6 @@ with c1:
         st.markdown('''
         #### Author:
         Serge Zaugg ( 
-        [LinkedIn](https://www.linkedin.com/in/dkifh34rtn345eb5fhrthdbgf45/), 
         [GitHub](https://github.com/sergezaugg))
         ''')
    
