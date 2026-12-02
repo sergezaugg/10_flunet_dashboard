@@ -2,14 +2,19 @@
 # Author : Serge Zaugg
 # Description : Main streamlit entry point
 # run locally : streamlit run stmain.py
+# pip install --upgrade git+https://github.com/sergezaugg/10_flunet_preprocessing.git@main
 #--------------------
 
 import pandas as pd
 import streamlit as st
 from streamlit import session_state as ss
 from pathlib import Path
-from src.utils_preproc import download_flunet_data, preprocess_flunet_data, get_latest_date_per_group
-from src.utils_preproc import compute_recent_slope, compute_recent_level, combine_bl_and_slope_summaries
+# from flunet_preproc import download_flunet_data, prepare_flunet_data
+from flunet_cached import download_flunet_data, prepare_flunet_data
+from config import FLUNET_DATA_URL
+
+download_flunet_data = st.cache_data(download_flunet_data)
+prepare_flunet_data = st.cache_data(prepare_flunet_data)
 
 #------------------------------
 # prepare app 
@@ -20,7 +25,7 @@ css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
 # beta info top-left, v & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html("""<div class="app-label">v0.11.5-β<br>© 2026 Serge Zaugg</div>""")
+st.html("""<div class="app-label">v0.12.0-β<br>© 2026 Serge Zaugg</div>""")
 st.logo(image='pics/z_logo_red.png', size="large", link="https://github.com/sergezaugg")
 pd.set_option('display.max_rows', 500)
 
@@ -29,6 +34,26 @@ pd.set_option('display.max_rows', 500)
 # Functions cached across sessions for the lifetime of the running app.
 # Cache of download_flunet_data() cleared on 'refresh', triggering re-run of data prep
 if "df_data" not in ss:
+
+    param_li = {
+        "max_countries_in_plots" : 20,
+        "nw_global" : 6, # weeks from ref to be used for stats 
+        "top_n" : 5, # how much to show in 'top' pages
+        # (1) advanced pre-processing (slope / percent change)
+        "nw_ma" : 20, # 15
+        "ma_bin_size" : 3, # 4
+        "ma_degree" : 1,
+        "nw_slo" : 6, 
+        # (2) advanced pre-processing (burden / above Baseline)
+        "time_range_basli" : 52*4,
+        "quantile_val" : 0.50, # 0.65 # originally 0.65
+        "mad_factor" : 0.5,
+        "tol_thld" : 10, # 10
+        "na_thld" : 0.40, # tolerance for prop NAs 
+        "time_range_trace" : 24,
+        "time_range_stats" : 6
+    }
+
 
     #------------------------------
     # initialize session state (constant values)
@@ -52,38 +77,24 @@ if "df_data" not in ss:
 
     #------------------------------
     # download and pre-process (do once)
-    df_dat, ss.ts_download, ss.sha256_download, ss.dl_status = download_flunet_data(3425)
+    df_dat, ss.ts_download, ss.sha256_download, ss.dl_status = download_flunet_data(FLUNET_DATA_URL = FLUNET_DATA_URL)
     ss.ts_today = ss.ts_download
-    ss.df_data = preprocess_flunet_data(df = df_dat)
-
+    prep_li = prepare_flunet_data(df_dat, par = param_li, ts_today = ss.ts_download)
+    # prep_li.keys()
+    
+    # ----------------------------------
     # initialize data dependent objects in ss
-    ss.df_latest_data = get_latest_date_per_group(ss.df_data, ts_today = ss.ts_today)
-
-    # remove all data that is too old already here 
-    mask = ss.df_latest_data[['COUNTRY', 'ORIGIN_SOURCE', 'days_since']]
-    mask = mask[mask['days_since'] <= (ss.nw_global)*7] # 
-    ss.df_data = ss.df_data.merge(mask, on=["COUNTRY", "ORIGIN_SOURCE"], how="right")
-
-    #------------------------------
-    # advanced pre-processing
-
+    ss.df_data = prep_li['df_data']
+    ss.df_latest_data = prep_li['df_latest_data']
     # (1) advanced pre-processing (Slope)
-    obj = compute_recent_slope(ss.df_data, ss.nw_ma, ss.ma_bin_size, ss.ma_degree, ss.nw_slo, ss.ts_today)
-    ss.df_trace_ma, ss.trace_x_range_ma, dfma_temp, ss.stats_x_range_ma = obj # unwrap
-
-    # (2) advanced pre-processing (Flu Burden above Baseline)
-    obj = compute_recent_level(ss.df_data, ss.time_range_basli, ss.quantile_val, ss.tol_thld, ss.na_thld, ss.time_range_trace, ss.time_range_stats, ss.ts_today)
-    ss.df_trace_bl, ss.trace_x_range_bl, dfbl_temp, ss.stats_x_range_bl = obj # unwrap
-
+    ss.df_trace_ma = prep_li['df_trace_ma']
+    ss.trace_x_range_ma = prep_li['trace_x_range_ma']
+    ss.stats_x_range_ma = prep_li['stats_x_range_ma']
+    ss.df_trace_bl = prep_li['df_trace_bl']
+    ss.trace_x_range_bl = prep_li['trace_x_range_bl']
+    ss.stats_x_range_bl = prep_li['trace_x_range_bl']
     # (3) combine bl and slope summaries
-    ss.df_metri_merged = combine_bl_and_slope_summaries(dfma_temp, dfbl_temp)
-
-    # (4) derive new indicator columns for 'COMBINED' = 'MAXCOMBINE'
-    ss.df_metri_merged["rel_burden_is_max"] = (ss.df_metri_merged["REL_BURDEN"].eq(
-        ss.df_metri_merged.groupby("COUNTRY")["REL_BURDEN"].transform("max")))
-
-    ss.df_metri_merged["perc_change_is_max"] = (ss.df_metri_merged["PERC_CHANGE"].eq(
-        ss.df_metri_merged.groupby("COUNTRY")["PERC_CHANGE"].transform("max")))
+    ss.df_metri_merged = prep_li['df_metri_merged']
 
     #------------------------------
     # put data-dependent values into ss
@@ -144,7 +155,6 @@ p04 = st.Page("pages/page_slop_geo.py", title="Trend")
 p05 = st.Page("pages/page_burd_geo.py", title="Burden")
 p06 = st.Page("pages/page_traces.py", title="History")
 p07 = st.Page("pages/page_ab_type.py", title="Type A vs B")
-p08a = st.Page("pages/page_play.py", title="Interactive illustration")
 p08b = st.Page("pages/page_method.py", title="Methods")
 p10 = st.Page("pages/page_info.py", title="Info", visibility="hidden")
 p11 = st.Page("pages/page_disclaimer.py", title="Disclaimer", visibility="hidden")
@@ -156,7 +166,7 @@ pages = {
     "Metrics Rank": [p02, p03],
     "Metrics Map":  [p04, p05],
     "Explore":      [p06, p07],
-    "Methods":      [p08b, p13, p08a],
+    "Methods":      [p08b, p13], 
     "About":        [p10],
     "Disclaimer":   [p11],
     "More":         [p12],
