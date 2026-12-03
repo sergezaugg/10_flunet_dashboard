@@ -23,26 +23,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install pytest
 
       - name: Test Streamlit app
         run: |
-          python - <<'PY'
-          from streamlit.testing.v1 import AppTest
+          python -m pytest tests/test_smoke.py -v
 
-          files = [
-              "app.py",   
-          ]
 
-          for file in files:
-              print(f"Testing {file}...")
-
-              app = AppTest.from_file(file, default_timeout=60).run()
-
-              if app.exception:
-                  for error in app.exception:
-                      print(error.message)
-                  raise RuntimeError(f"Streamlit app failed: {file}")
-
-          print("All smoke tests passed!")
-          PY
           
