@@ -169,9 +169,9 @@ pages = {
 }
 
 with st.sidebar:
-    st.page_link(p10, label="About", icon=":material/menu_book:", use_container_width=True)
-    st.page_link(p11, label="Disclaimer", icon=":material/info:", use_container_width=True)
-    st.page_link(p12, label="Maintenance", icon=":material/handyman:", use_container_width=True)
+    st.page_link(p10, label="About", icon=":material/menu_book:", width='stretch')
+    st.page_link(p11, label="Disclaimer", icon=":material/info:", width='stretch')
+    st.page_link(p12, label="Maintenance", icon=":material/handyman:", width='stretch')
     # st.caption(" ") # small trick to have above text and link-regions aligned
     st.divider()
 

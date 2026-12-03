@@ -62,7 +62,7 @@ with m0:
             with c_metric:make_metric_items_slope(row, height_row=rowheight)
             with c_plot:
                 with st.container(border=True, height=rowheight):
-                    st.plotly_chart(prerend1[i], use_container_width=True, config={"staticPlot": True})
+                    st.plotly_chart(prerend1[i], width='stretch', config={"staticPlot": True})
     st.caption("Tip: Scroll down to see more")
 
 # make geo map 
@@ -80,8 +80,8 @@ fig_strip.add_hline(y=sel_thld, line_width=2, line_dash="dot", line_color="grey"
 with m1:
     with st.container(border=True, height = 370):
         st.caption("Mini-map (only top N countries from selection are highlighted)")
-        st.plotly_chart(fig_geo, use_container_width=True, config={"staticPlot": True})
+        st.plotly_chart(fig_geo, width='stretch', config={"staticPlot": True})
 
     with st.container(border=True, height = 300):
         st.caption("Overview of Trend (Percent Change) across countries")
-        st.plotly_chart(fig_strip, use_container_width=False)
+        st.plotly_chart(fig_strip, width='content')

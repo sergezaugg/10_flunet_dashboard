@@ -162,7 +162,7 @@ def make_mini_trace_baseline(row, height_row, df_for_trace, trace_x_range, stats
         fig.add_hrect(y0=0.0, y1=row['INF_ALL_BASELINE'], fillcolor="pink", opacity=0.10, line_width=0, layer="below")
         fig.add_vline(x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red")
 
-        st.plotly_chart(fig, use_container_width=True, config={"staticPlot": True})
+        st.plotly_chart(fig, width='stretch', config={"staticPlot": True})
 
        
 @st.cache_data
@@ -179,7 +179,7 @@ def display_df_page_08(df, nw_cutoff, height):
     st.dataframe(
         df.style.map(set_color_in_df, subset=["days_since"]),
         hide_index=True,
-        use_container_width=True,
+        width='stretch',
         height = height,
         column_config={
             "COUNTRY": st.column_config.TextColumn("Country", width="auto", alignment="center",),

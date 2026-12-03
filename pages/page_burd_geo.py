@@ -56,11 +56,11 @@ if df_dat_map.shape[0] > 0:
 c0, c1 = st.columns([30, 8])
 with c0:
     with st.container(border=True, height = 400):
-        st.plotly_chart(fig_geo, use_container_width=True, config={"scrollZoom": True, "displayModeBar": False,},)
+        st.plotly_chart(fig_geo, width='stretch', config={"scrollZoom": True, "displayModeBar": False,},)
 with c0:
     with st.container(border=True, height = 350):
         if df_dat_map.shape[0] > 0:
-            st.plotly_chart(fig_bar, use_container_width=True, config={"displayModeBar": False})
+            st.plotly_chart(fig_bar, width='stretch', config={"displayModeBar": False})
 with c1:
     with st.container(border=True, height = 750 + 15):
         # st.text("Data prep summary" )

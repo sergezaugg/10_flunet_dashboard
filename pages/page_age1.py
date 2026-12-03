@@ -84,7 +84,7 @@ with c11:
             
 with c11:
     with st.container(border=True, height = 450):
-        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig, width='stretch', config={"displayModeBar": False})
 
 with c12:
     with st.container(border=True, height = 250+450+16):
