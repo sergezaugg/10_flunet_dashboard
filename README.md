@@ -1,6 +1,13 @@
 # Global Influenza Explorer 
 
+[![Python package tests](https://github.com/sergezaugg/10_flunet_dashboard/actions/workflows/st_smoke_test.yml/badge.svg)](https://github.com/sergezaugg/10_flunet_dashboard/actions/workflows/st_smoke_test.yml)
+![Python](https://img.shields.io/badge/python-3.12-blue)
+[![GitHub tag](https://img.shields.io/github/v/tag/sergezaugg/10_flunet_dashboard)](https://github.com/sergezaugg/10_flunet_dashboard/tags)
+![License](https://img.shields.io/badge/license-MIT-green)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://flunet-explorer.streamlit.app/)
+
 ### Features
+- Multi-page web app with several analytic deep-dives
 - Global influenza surveillance overview
 - Baseline and trend calculations
 - Geo overview with maps
@@ -12,8 +19,8 @@
 
 ### Dependencies
 - Python 3.12 
-- Streamlit 1.64.0
-- Plotly 7.1.0
+- Streamlit 
+- Plotly 
 - github.com/sergezaugg/10_flunet_preprocessing
 
 ### Dependencies Data Source
@@ -43,12 +50,18 @@
 ```text
 10_flunet_dashboard/
 ├── .streamlit/          # Streamlit configuration and theme
+├── .github/             # GitHub workflows for CI
+│
+├── app.py               # Main app's entry point
+│
 ├── historical_data/     # Historical data files
 ├── pages/               # Pages for the frontend 
 ├── pics/                # Images and logos
 ├── src/                 # Data processing and reusable utilities
-├── app.py               # Main app's entry point
+├── styles/              # CSS stylesheet
+├── tests/               # Automated tests
 ├── config.py            # Application configuration
+│
 ├── requirements.txt     # Python dependencies
 ├── .gitignore           # Git ignore rules
 ├── LICENSE              # MIT License
