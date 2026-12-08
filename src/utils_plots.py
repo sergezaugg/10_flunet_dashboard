@@ -89,51 +89,6 @@ def make_facet_line_plot(df, n_countr, outcome, label_dict):
 
 
 @st.cache_data
-def make_smoothed_curve_plot(df_plot, height):
-    """
-    TBD
-    """
-    # reshape to long for easy plotting of two traces
-    df_long = df_plot.melt(
-        id_vars=[c for c in df_plot.columns if c not in ["INF_ALL", "INF_MA"]],
-        value_vars=["INF_ALL", "INF_MA"],
-        var_name="TYPE",
-        value_name="INF_VALUE",
-    )
-    # plot
-    fig = px.line(
-        df_long,
-        x="ISO_WEEKSTARTDATE",
-        y="INF_VALUE",
-        color="TYPE",
-        height=height,
-        markers=True,
-        color_discrete_map={
-            "INF_ALL": "#1f77b4",
-            "INF_MA": "#d62728",
-            "OTHER": "#2ca02c",
-        },
-    )
-    fig.update_traces(marker=dict(size=5))
-    fig.update_yaxes(title_text="Flu detections [count]")
-    fig.update_layout(showlegend=True)
-    fig.update_layout(margin=dict(l=40, r=20, t=20, b=40))
-    fig.update_layout(
-        legend=dict(
-            orientation="h",
-            x=0,
-            xanchor="left",
-            y=1.2,
-            yanchor="top",
-        )
-    )
-    fig.update_xaxes(showline=True, linewidth=0.8, mirror=True)
-    fig.update_yaxes(showline=True, linewidth=0.8, mirror=True)
-    fig.update_layout(legend_title_text="")
-    return fig
-
-
-@st.cache_data
 def make_metric_items_slope(row, height_row):
     with st.container(border=True, height=height_row):
         st.markdown(
@@ -242,42 +197,6 @@ def make_mini_trace_baseline(
         )
 
         st.plotly_chart(fig, width="stretch", config={"staticPlot": True})
-
-
-@st.cache_data
-def display_df_page_08(df, nw_cutoff, height):
-
-    def set_color_in_df(x):
-        """helper function for formatting df"""
-        if x < nw_cutoff:
-            return "color: #ffffff"
-        elif x >= nw_cutoff:
-            return "color: #ffffff"
-        return ""
-
-    st.dataframe(
-        df.style.map(set_color_in_df, subset=["days_since"]),
-        hide_index=True,
-        width="stretch",
-        height=height,
-        column_config={
-            "COUNTRY": st.column_config.TextColumn(
-                "Country",
-                width="auto",
-                alignment="center",
-            ),
-            "days_since": st.column_config.NumberColumn(
-                "Age (days)",
-                width="auto",
-                alignment="center",
-            ),
-            "Latest date": st.column_config.DateColumn(
-                "Date",
-                width="auto",
-                alignment="center",
-            ),
-        },
-    )
 
 
 @st.cache_data
