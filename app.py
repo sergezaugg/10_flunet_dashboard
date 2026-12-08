@@ -56,6 +56,8 @@ if "df_data" not in ss:
         "na_thld": 0.40,  # tolerance for prop NAs
     }
 
+    ss.param_li = param_li
+
     # ------------------------------
     # initialize session state (constant values)
     ss.max_countries_in_plots = 20

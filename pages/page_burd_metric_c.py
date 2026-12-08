@@ -59,12 +59,11 @@ else:
     df_metri = filter_a_data_source(df_metri_bl, sel_data_source)
     df_trace = filter_a_data_source(ss.df_trace_bl, sel_data_source)
 
-# quick fix - supress stats if N was too small
-# df_metri.loc[df_metri["N_VALID"] < 3, "REL_BURDEN"] = pd.NA
 
 # keep only if > 1.0
 df_metri = df_metri[df_metri["REL_BURDEN"] > sel_thld]
-# not needed here
+
+# select top X
 df_metri = select_top_n_highest_slope(df_metri, n=sel_top_n, sorting_var="REL_BURDEN")
 
 
