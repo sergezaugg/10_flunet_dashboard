@@ -18,7 +18,7 @@ from src.utils_plots import (
 with st.sidebar:
     st.markdown(""":primary[Countries with highest burden]""")
     all_recent_dates = pd.Series(
-        ss.df_metri_merged["ISO_WEEKSTARTDATE"].unique()
+        ss.df_metri_bl["ISO_WEEKSTARTDATE"].unique()
     ).sort_values()
     sel_data_source = st.radio(
         label="Data Source",
@@ -45,7 +45,7 @@ with st.sidebar:
     )
 
 # apply user's choice
-df_metri_bl = ss.df_metri_merged[ss.df_metri_merged["ISO_WEEKSTARTDATE"] >= sel_date]
+df_metri_bl = ss.df_metri_bl[ss.df_metri_bl["ISO_WEEKSTARTDATE"] >= sel_date]
 
 # spec for COMBINED
 if sel_data_source == "COMBINED":
@@ -60,7 +60,8 @@ else:
     df_trace = filter_a_data_source(ss.df_trace_bl, sel_data_source)
 
 # quick fix - supress stats if N was too small
-df_metri.loc[df_metri["N_VALID"] < 3, "REL_BURDEN"] = pd.NA
+# df_metri.loc[df_metri["N_VALID"] < 3, "REL_BURDEN"] = pd.NA
+
 # keep only if > 1.0
 df_metri = df_metri[df_metri["REL_BURDEN"] > sel_thld]
 # not needed here
@@ -104,7 +105,7 @@ fig_geo = make_geo_map(
     col_bar_horiz=False,
 )
 
-df_scat = ss.df_metri_merged
+df_scat = ss.df_metri_bl
 fig_strip = make_per_source_strip_plot(
     df=df_scat, yvar="REL_BURDEN", height=230, log_y=True, y_title="Relative Burden"
 )

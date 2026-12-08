@@ -51,7 +51,7 @@ df02, _ = keep_n_most_recent_weeks_2(
 )
 df_plot = df02
 
-df01 = ss.df_metri_merged[
+df01 = ss.df_metri_bl[
     ["COUNTRY", "ORIGIN_SOURCE", "INF_ALL_QUANT", "INF_ALL_MAD", "INF_ALL_BASELINE"]
 ]
 df01 = filter_a_data_source(df01, sel_data_source)

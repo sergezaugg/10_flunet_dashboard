@@ -6,7 +6,9 @@
 
 # run locally : streamlit run stmain.py
 # pip install --upgrade git+https://github.com/sergezaugg/10_flunet_preprocessing.git@main
-
+# flunet_preproc @ git+https://github.com/sergezaugg/10_flunet_preprocessing.git@ae3c91edd98de048ac6a64c754d213408099bae2
+# flunet_preproc @ git+https://github.com/sergezaugg/10_flunet_preprocessing.git@v1.0.3
+# flunet_preproc @ git+https://github.com/sergezaugg/10_flunet_preprocessing.git@v1.0.5
 
 # ---------------------------
 # pip install ruff

@@ -42,12 +42,14 @@ if "df_data" not in ss:
         # (1) advanced pre-processing (slope / percent change)
         "time_range_trace_ma": 20,  # 15
         "time_range_stats_ma": 6,
+        "ma_n_min": 3,  # 3, # min n to compute slope
         "ma_bin_size": 3,  # 4
         "ma_degree": 1,
         # (2) advanced pre-processing (burden / above Baseline)
         "time_range_basli_bl": 52 * 4,
         "time_range_trace_bl": 20,
         "time_range_stats_bl": 6,
+        "bl_n_min": 3,  # min n to compute burden
         "quantile_val": 0.50,  # 0.65 # originally 0.65
         "mad_factor": 0.5,
         "tol_thld": 10,  # 10
@@ -87,7 +89,7 @@ if "df_data" not in ss:
     # ----------------------------------
     # initialize data dependent objects in ss
     ss.df_data = prep_li["df_data"]
-    ss.df_latest_data = prep_li["df_latest_data"]
+    # ss.df_latest_data = prep_li["df_latest_data"]
     # (1) advanced pre-processing (Slope)
     ss.df_trace_ma = prep_li["df_trace_ma"]
     ss.trace_x_range_ma = prep_li["trace_x_range_ma"]
@@ -95,8 +97,11 @@ if "df_data" not in ss:
     ss.df_trace_bl = prep_li["df_trace_bl"]
     ss.trace_x_range_bl = prep_li["trace_x_range_bl"]
     ss.stats_x_range_bl = prep_li["stats_x_range_bl"]
+    
     # (3) combine bl and slope summaries
-    ss.df_metri_merged = prep_li["df_metri_merged"]
+    ss.df_metri_bl = prep_li["df_metri_bl"]
+    ss.df_metri_ma = prep_li["df_metri_ma"]
+
 
     # ------------------------------
     # put data-dependent values into ss
@@ -135,7 +140,6 @@ for key in list(st.session_state.keys()):
     st.session_state[key] = st.session_state[key]
 
 # debug
-# st.write(ss.df_metri_merged)
 # st.write(ss.df_trace_bl)
 
 # ------------------------------
@@ -161,7 +165,7 @@ with st.sidebar:
 
 
 # make navigation
-p01a = st.Page("pages/page_age1.py", title="Data Age")
+# p01a = st.Page("pages/page_age1.py", title="Data Age")
 p02 = st.Page("pages/page_slop_metric_c.py", title="Trend", default=True)
 p03 = st.Page("pages/page_burd_metric_c.py", title="Burden")
 p04 = st.Page("pages/page_slop_geo.py", title="Trend")
@@ -175,7 +179,7 @@ p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="hidden")
 p13 = st.Page("pages/page_bl_thld.py", title="Historic-BL-Threshold")
 
 pages = {
-    "Data Age": [p01a],
+    # "Data Age": [p01a],
     "Metrics Rank": [p02, p03],
     "Metrics Map": [p04, p05],
     "Explore": [p06, p07],

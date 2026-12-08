@@ -23,7 +23,7 @@ with st.sidebar:
         "Data Source", options=source_options, index=0, key="k_p10_01"
     )
     all_recent_dates = pd.Series(
-        ss.df_metri_merged["ISO_WEEKSTARTDATE"].unique()
+        ss.df_metri_ma["ISO_WEEKSTARTDATE"].unique()
     ).sort_values()
     sel_date = st.select_slider(
         "Filter by recency",
@@ -41,10 +41,10 @@ with st.sidebar:
     )
 
 # prepare
-df_metri_ma = ss.df_metri_merged[ss.df_metri_merged["ISO_WEEKSTARTDATE"] >= sel_date]
+df_metri_ma = ss.df_metri_ma[ss.df_metri_ma["ISO_WEEKSTARTDATE"] >= sel_date]
 
 # quick fix - supress stats if N was too small
-df_metri_ma.loc[df_metri_ma["N_VALID"] < 3, "N_ABOVE_BASELINE"] = pd.NA
+# df_metri_ma.loc[df_metri_ma["N_VALID"] < 3, "N_ABOVE_BASELINE"] = pd.NA
 
 df_dat00 = df_metri_ma[df_metri_ma["ORIGIN_SOURCE"] == "SENTINEL"]
 df_dat01 = df_metri_ma[df_metri_ma["ORIGIN_SOURCE"] == "NONSENTINEL"]
