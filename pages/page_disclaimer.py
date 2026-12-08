@@ -1,9 +1,8 @@
-#--------------------             
+# --------------------
 # Author : Serge Zaugg
-# Description : Disclaimer 
-#--------------------
+# Description : Disclaimer
+# --------------------
 
-from streamlit import session_state as ss
 import streamlit as st
 
 c1, c2, c3 = st.columns([30, 30, 2])
@@ -17,10 +16,3 @@ with c1:
         This app is intended for exploration purposes.
         It is not intended to provide medical advice, diagnosis, or to replace official public-health information or guidance.
         """)
-
-   
-
-
-   
-   
-

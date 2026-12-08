@@ -1,14 +1,12 @@
-#--------------------             
+# --------------------
 # Author : Serge Zaugg
-# Description : text-only page with general info 
-#--------------------
+# Description : text-only page with general info
+# --------------------
 
-from streamlit import session_state as ss
 import streamlit as st
 
 c1, c2, c3 = st.columns([30, 30, 2])
 with c1:
-
     with st.container(border=True):
         st.markdown("""
         #### About this web-app:  
@@ -29,10 +27,8 @@ with c1:
         """)
 
     with st.container(border=True):
-        st.markdown('''
+        st.markdown("""
         #### Author:
         Serge Zaugg ( 
         [GitHub](https://github.com/sergezaugg))
-        ''')
-   
-
+        """)
