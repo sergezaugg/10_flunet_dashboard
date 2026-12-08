@@ -5,7 +5,7 @@ certifi==2026.11.20
 charset-normalizer==3.5.3
 click==8.5.1
 colorama==0.4.6
-flunet_preproc @ git+https://github.com/sergezaugg/10_flunet_preprocessing.git@v1.0.5
+flunet_preproc @ git+https://github.com/sergezaugg/10_flunet_preprocessing.git@v1.0.6
 h11==0.16.0
 httptools==0.9.0
 idna==3.20
