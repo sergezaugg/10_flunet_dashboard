@@ -62,17 +62,14 @@ if "df_data" not in ss:
     # initialize session state (constant values)
     ss.max_countries_in_plots = 20
     ss.top_n = 5  # how much to show in 'top' pages
-    ss.nw_global = 6
 
     # (1) advanced pre-processing (slope / percent change)
-    ss.nw_ma = param_li["time_range_trace_ma"]
     ss.nw_slo = param_li["time_range_stats_ma"]
     ss.ma_bin_size = param_li["ma_bin_size"]
     ss.ma_degree = param_li["ma_degree"]
 
     # (2) advanced pre-processing (burden / above Baseline)
     ss.time_range_basli = param_li["time_range_basli_bl"]
-    ss.time_range_trace = param_li["time_range_trace_bl"]
     ss.time_range_stats = param_li["time_range_stats_bl"]
     ss.quantile_val = param_li["quantile_val"]
     ss.mad_factor = param_li["mad_factor"]
@@ -86,12 +83,10 @@ if "df_data" not in ss:
     )
     ss.ts_today = ss.ts_download
     prep_li = prepare_flunet_data(df_dat, par=param_li, ts_today=ss.ts_download)
-    # prep_li.keys()
 
     # ----------------------------------
     # initialize data dependent objects in ss
     ss.df_data = prep_li["df_data"]
-    # ss.df_latest_data = prep_li["df_latest_data"]
     # (1) advanced pre-processing (Slope)
     ss.df_trace_ma = prep_li["df_trace_ma"]
     ss.trace_x_range_ma = prep_li["trace_x_range_ma"]
@@ -99,7 +94,6 @@ if "df_data" not in ss:
     ss.df_trace_bl = prep_li["df_trace_bl"]
     ss.trace_x_range_bl = prep_li["trace_x_range_bl"]
     ss.stats_x_range_bl = prep_li["stats_x_range_bl"]
-    
     # (3) combine bl and slope summaries
     ss.df_metri_bl = prep_li["df_metri_bl"]
     ss.df_metri_ma = prep_li["df_metri_ma"]
@@ -107,22 +101,6 @@ if "df_data" not in ss:
 
     # ------------------------------
     # put data-dependent values into ss
-    if "ts_latest_data" not in ss:
-        ss.ts_latest_data = ss.df_data["ISO_WEEKSTARTDATE"].max()
-    if "date_range_dt" not in ss:
-        ss.date_range_dt = [
-            ss.df_data["ISO_WEEKSTARTDATE"].min().date(),
-            ss.df_data["ISO_WEEKSTARTDATE"].max().date(),
-        ]
-    if "top3_weeks" not in ss:
-        ss.top3_weeks = (
-            ss.df_data["ISO_WEEKSTARTDATE"]
-            .drop_duplicates()
-            .sort_values(ascending=False)
-            .head(3)
-        )
-    if "delays_days" not in ss:
-        ss.delays_days = ((ss.ts_today - ss.top3_weeks).dt.days).tolist()
     if "WHOREGION_levels" not in ss:
         ss.WHOREGION_levels = ss.df_data["WHOREGION"].unique()
     if "FLUSEASON_levels" not in ss:
@@ -167,7 +145,6 @@ with st.sidebar:
 
 
 # make navigation
-# p01a = st.Page("pages/page_age1.py", title="Data Age")
 p02 = st.Page("pages/page_slop_metric_c.py", title="Trend", default=True)
 p03 = st.Page("pages/page_burd_metric_c.py", title="Burden")
 p04 = st.Page("pages/page_slop_geo.py", title="Trend")
@@ -181,7 +158,6 @@ p12 = st.Page("pages/page_refresh.py", title="Maintenance", visibility="hidden")
 p13 = st.Page("pages/page_bl_thld.py", title="Historic-BL-Threshold")
 
 pages = {
-    # "Data Age": [p01a],
     "Metrics Rank": [p02, p03],
     "Metrics Map": [p04, p05],
     "Explore": [p06, p07],
@@ -199,7 +175,5 @@ with st.sidebar:
     st.divider()
 
 pg = st.navigation(pages, position="top")
-
-# trythis("oh nooooo, i am a bug !")
 
 pg.run()
