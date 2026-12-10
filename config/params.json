@@ -1,0 +1,17 @@
+
+{
+  "time_range_trace_ma": 40,
+  "time_range_stats_ma": 6,
+  "ma_n_min": 3,
+  "ma_bin_size": 3,
+  "ma_degree": 1,
+  "time_range_basli_bl": 208,
+  "time_range_trace_bl": 40,
+  "time_range_stats_bl": 6,
+  "bl_n_min": 3,
+  "quantile_val": 0.50,
+  "mad_factor": 0.5,
+  "tol_thld": 10,
+  "na_thld": 0.40
+}
+
