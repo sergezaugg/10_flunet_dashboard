@@ -34,7 +34,7 @@ css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
 # beta info top-left, v & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html(f"""<div class="app-label">v0.13.1-β ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
+st.html(f"""<div class="app-label">v0.13.2-β ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
 st.logo(image="pics/z_logo_red.png", size="large", link="https://github.com/sergezaugg")
 pd.set_option("display.max_rows", 500)
 
