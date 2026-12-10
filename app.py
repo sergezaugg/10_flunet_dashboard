@@ -4,16 +4,21 @@
 # --------------------
 
 from pathlib import Path
+import pickle
+import os
+import json
 
 import pandas as pd
 import streamlit as st
 from streamlit import session_state as ss
 
-from config import FLUNET_DATA_URL
+from config.config import FLUNET_DATA_URL
 from flunet_cached import download_flunet_data, prepare_flunet_data
 
 download_flunet_data = st.cache_data(download_flunet_data)
 prepare_flunet_data = st.cache_data(prepare_flunet_data)
+
+DEPLOY_MODE = os.getenv("DEPLOY_MODE", "streamlit")
 
 # ------------------------------
 # prepare app
@@ -29,7 +34,7 @@ css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
 # beta info top-left, v & (c) info bottom-left, logo
 st.html("""<div class="beta-info">BETA</div>""")
-st.html("""<div class="app-label">v0.13.1-β<br>© 2026 Serge Zaugg</div>""")
+st.html(f"""<div class="app-label">v0.13.1-β ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
 st.logo(image="pics/z_logo_red.png", size="large", link="https://github.com/sergezaugg")
 pd.set_option("display.max_rows", 500)
 
@@ -38,51 +43,39 @@ pd.set_option("display.max_rows", 500)
 # Functions cached across sessions for the lifetime of the running app.
 # Cache of download_flunet_data() cleared on 'refresh', triggering re-run of data prep
 if "df_data" not in ss:
-    param_li = {
-        # (1) advanced pre-processing (slope / percent change)
-        "time_range_trace_ma": 20,  # 15
-        "time_range_stats_ma": 6,
-        "ma_n_min": 3,  # 3, # min n to compute slope
-        "ma_bin_size": 3,  # 4
-        "ma_degree": 1,
-        # (2) advanced pre-processing (burden / above Baseline)
-        "time_range_basli_bl": 52 * 4,
-        "time_range_trace_bl": 20,
-        "time_range_stats_bl": 6,
-        "bl_n_min": 3,  # min n to compute burden
-        "quantile_val": 0.50,  # 0.65 # originally 0.65
-        "mad_factor": 0.5,
-        "tol_thld": 10,  # 10
-        "na_thld": 0.40,  # tolerance for prop NAs
-    }
-
-    ss.param_li = param_li
 
     # ------------------------------
     # initialize session state (constant values)
     ss.max_countries_in_plots = 20
-    ss.top_n = 5  # how much to show in 'top' pages
 
-    # (1) advanced pre-processing (slope / percent change)
-    ss.nw_slo = param_li["time_range_stats_ma"]
-    ss.ma_bin_size = param_li["ma_bin_size"]
-    ss.ma_degree = param_li["ma_degree"]
+    # classic streamlit deploy : download and pre-process 
+    if DEPLOY_MODE == "streamlit":
+        config_file = os.getenv("PARAM_CONFIG", "config/params.json")
+        with open(config_file, encoding="utf-8") as f:
+            param_li = json.load(f)
+        df_dat_tmp, ts_download_tmp, sha256_download_tmp, dl_status_tmp = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
+        prep_li = prepare_flunet_data(df_dat_tmp, param_li, ts_download_tmp, sha256_download_tmp, dl_status_tmp)
+    # Docker deploy : get prepared data from docker volume
+    elif DEPLOY_MODE == "docker":
+        # DATA_DIR = Path("D:/data")
+        DATA_DIR = Path("/data")
+        files = sorted(DATA_DIR.glob("flunet_data*.pkl"))
+        if not files:
+            raise FileNotFoundError("No FluNet data files found")
+        latest_file = files[-1]
+        with open(latest_file, "rb") as f:
+            prep_li = pickle.load(f)
+    else:
+        raise ValueError(f"Unknown DEPLOY_MODE: {DEPLOY_MODE}")
 
-    # (2) advanced pre-processing (burden / above Baseline)
-    ss.time_range_basli = param_li["time_range_basli_bl"]
-    ss.time_range_stats = param_li["time_range_stats_bl"]
-    ss.quantile_val = param_li["quantile_val"]
-    ss.mad_factor = param_li["mad_factor"]
-    ss.tol_thld = param_li["tol_thld"]
-    ss.na_thld = param_li["na_thld"]
+    # prep_li.keys()
+    ss.ts_today        = prep_li["ts_download"]
+    ss.ts_download     = prep_li["ts_download"]
+    ss.sha256_download = prep_li["sha256_download"]
+    ss.dl_status       = prep_li["dl_status"]
 
-    # ------------------------------
-    # download and pre-process (do once)
-    df_dat, ss.ts_download, ss.sha256_download, ss.dl_status = download_flunet_data(
-        FLUNET_DATA_URL=FLUNET_DATA_URL
-    )
-    ss.ts_today = ss.ts_download
-    prep_li = prepare_flunet_data(df_dat, par=param_li, ts_today=ss.ts_download)
+    # quick fix 
+    prep_li["df_data"] = prep_li["df_data"].dropna(subset=["COUNTRY"]) 
 
     # ----------------------------------
     # initialize data dependent objects in ss
@@ -97,7 +90,6 @@ if "df_data" not in ss:
     # (3) combine bl and slope summaries
     ss.df_metri_bl = prep_li["df_metri_bl"]
     ss.df_metri_ma = prep_li["df_metri_ma"]
-
 
     # ------------------------------
     # put data-dependent values into ss

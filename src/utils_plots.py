@@ -8,7 +8,7 @@ import plotly.express as px
 import streamlit as st
 from plotly.subplots import make_subplots
 
-from config import cc
+from config.config import cc
 
 
 @st.cache_data()
