@@ -12,17 +12,19 @@ docker build            -t flunet-explorer:v0.0.0 -f docker/v2/Dockerfile .
 
 ## 2. Usage 
 
-### 2.1 Creates container from image and start
+### 2.1 start as a standalone container
 ```
-docker run -d -p 50115:8501 --name flunet-explorer -e DEPLOY_MODE="data-service" -v flunet_data:/data  flunet-explorer:v0.0.0
+docker run -d -p 50115:8501 -e DEPLOY_MODE="direct" -e CODE="123"  flunet-explorer:v0.0.0
 ```
-### 2.2 Local check/usage in browser 
 http://localhost:50115  
 
-### 2.3 Stop container
+### 2.2 start container fed by [dedicated data service](https://github.com/sergezaugg/10_flunet_data_service) 
 ```
-docker stop flunet-explorer
+docker volume create flunet_data    
+docker run -d -v flunet_data:/data flunet-preproc:v0.0.0     
+docker run -d -p 50113:8501 -e DEPLOY_MODE="data-service" -v flunet_data:/data  flunet-explorer:v0.0.0
 ```
 
+http://localhost:50113  
 
 
