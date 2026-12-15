@@ -18,7 +18,7 @@ from flunet_cached import download_flunet_data, prepare_flunet_data
 download_flunet_data = st.cache_data(download_flunet_data)
 prepare_flunet_data = st.cache_data(prepare_flunet_data)
 
-DEPLOY_MODE = os.getenv("DEPLOY_MODE", "streamlit")
+DEPLOY_MODE = os.getenv("DEPLOY_MODE", "direct")
 
 # ------------------------------
 # prepare app
@@ -49,14 +49,14 @@ if "df_data" not in ss:
     ss.max_countries_in_plots = 20
 
     # classic streamlit deploy : download and pre-process 
-    if DEPLOY_MODE == "streamlit":
+    if DEPLOY_MODE == "direct":
         config_file = os.getenv("PARAM_CONFIG", "config/params.json")
         with open(config_file, encoding="utf-8") as f:
             param_li = json.load(f)
         df_dat_tmp, ts_download_tmp, sha256_download_tmp, dl_status_tmp = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
         prep_li = prepare_flunet_data(df_dat_tmp, param_li, ts_download_tmp, sha256_download_tmp, dl_status_tmp)
     # Docker deploy : get prepared data from docker volume
-    elif DEPLOY_MODE == "docker":
+    elif DEPLOY_MODE == "data-service":
         # DATA_DIR = Path("D:/data")
         DATA_DIR = Path("/data")
         files = sorted(DATA_DIR.glob("flunet_data*.pkl"))
