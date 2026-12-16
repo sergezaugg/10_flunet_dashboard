@@ -68,6 +68,7 @@ if "df_data" not in ss:
         raise ValueError(f"Unknown DEPLOY_MODE: {DEPLOY_MODE}")
 
     # prep_li.keys()
+    ss.preproc_par     = prep_li["par"]
     ss.ts_today        = prep_li["ts_download"]
     ss.ts_download     = prep_li["ts_download"]
     ss.sha256_download = prep_li["sha256_download"]

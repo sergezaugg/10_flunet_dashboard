@@ -10,7 +10,9 @@ from flunet_cached import download_flunet_data
 
 DEPLOY_MODE = os.getenv("DEPLOY_MODE", "direct")
 
-st.write("DEPLOY_MODE: ", DEPLOY_MODE)
+st.write("Deployment mode: ", DEPLOY_MODE)
+
+st.write("Preprocessing parameters: ",  ss.preproc_par)
 
 # classic streamlit deploy : download and pre-process 
 if DEPLOY_MODE == "direct":
