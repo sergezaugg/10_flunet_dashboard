@@ -32,8 +32,7 @@ st.set_page_config(
 # load styles
 css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
-# beta info top-left, v & (c) info bottom-left, logo
-st.html(f"""<div class="app-label">v1.0.0 ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
+st.html(f"""<div class="app-label">v1.0.1 ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
 st.logo(image="pics/z_logo_red.png", size="large", link="https://github.com/sergezaugg")
 pd.set_option("display.max_rows", 500)
 
@@ -68,6 +67,7 @@ if "df_data" not in ss:
         raise ValueError(f"Unknown DEPLOY_MODE: {DEPLOY_MODE}")
 
     # prep_li.keys()
+    ss.preproc_par     = prep_li["par"]
     ss.ts_today        = prep_li["ts_download"]
     ss.ts_download     = prep_li["ts_download"]
     ss.sha256_download = prep_li["sha256_download"]

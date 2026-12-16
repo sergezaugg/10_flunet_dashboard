@@ -107,7 +107,7 @@ def make_mini_trace_slope(row, height_row, df_for_trace, xrange, stats_x_range):
     fig = px.line(
         df_subset,
         x="ISO_WEEKSTARTDATE",
-        y="INF_MA",
+        y="INF_ALL",
         height=int(0.75 * height_row),
         color_discrete_sequence=[cc["traces"]["basic"]],
     )
@@ -116,7 +116,7 @@ def make_mini_trace_slope(row, height_row, df_for_trace, xrange, stats_x_range):
     fig.update_xaxes(showticklabels=False)
     fig.add_scatter(
         x=dfb["ISO_WEEKSTARTDATE"],
-        y=dfb["INF_MA"],
+        y=dfb["INF_ALL"],
         mode="lines",
         line=dict(color=cc["traces"]["hot"]),
         showlegend=False,
