@@ -3,8 +3,6 @@
   "time_range_trace_ma": 40,
   "time_range_stats_ma": 6,
   "ma_n_min": 3,
-  "ma_bin_size": 1,
-  "ma_degree": 0,
   "time_range_basli_bl": 208,
   "time_range_trace_bl": 40,
   "time_range_stats_bl": 6,
