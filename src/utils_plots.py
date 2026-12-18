@@ -174,12 +174,14 @@ def make_mini_trace_baseline(
         fig.update_layout(
             margin=dict(l=10, r=15, t=10, b=10), xaxis_title=None, yaxis_title=None
         )
-        fig.update_xaxes(showline=True, linewidth=0.8, mirror=True, range=trace_x_range)
+        fig.update_xaxes(showline=True, linewidth=0.8, mirror=True, range=trace_x_range, showgrid=False)
+        fig.update_xaxes(showticklabels=False)
         fig.update_yaxes(
             showline=True,
             linewidth=0.8,
             mirror=True,
             rangemode="tozero",
+            showgrid=False,
         )
         fig.add_hline(
             y=row["INF_ALL_BASELINE"], line_width=1, line_dash="dot", line_color="green"

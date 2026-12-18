@@ -60,7 +60,7 @@ else:
     df_trace = filter_a_data_source(ss.df_trace_bl, sel_data_source)
 
 
-# keep only if > 1.0
+# keep only if 
 df_metri = df_metri[df_metri["REL_BURDEN"] > sel_thld]
 
 # select top X
@@ -72,49 +72,45 @@ df_metri = select_top_n_highest_slope(df_metri, n=sel_top_n, sorting_var="REL_BU
 
 rowheight = 150
 
-# prepare the two main columns
-m0, m1 = st.columns([280, 250])
-
 # smart way to fill in by rows (using st columns )
-with m0:
-    with st.container(border=False, height=680):
-        c1, c2, c3, c4 = st.columns([50, 90, 50, 90])
-        col_pairs = [(c1, c2), (c3, c4)]
-        for i, row in df_metri.iterrows():
-            c_metric, c_plot = col_pairs[i % 2]
-            with c_metric:
-                make_metric_items_baseline(row, rowheight)
-            with c_plot:
-                make_mini_trace_baseline(
-                    row, rowheight, df_trace, ss.trace_x_range_bl, ss.stats_x_range_bl
-                )
-    st.caption("Tip: Scroll down to see more")
+with st.container(border=False, height=680):
+    c1, c2, c3, c4, c5, c6, c7, c8 = st.columns([50, 100, 50, 100, 50, 100, 50, 100])
+    col_pairs = [(c1, c2), (c3, c4), (c5, c6), (c7, c8)]
+    for i, row in df_metri.iterrows():
+        c_metric, c_plot = col_pairs[i % 4]
+        with c_metric:
+            make_metric_items_baseline(row, rowheight)
+        with c_plot:
+            make_mini_trace_baseline(
+                row, rowheight, df_trace, ss.trace_x_range_bl, ss.stats_x_range_bl
+            )
+st.caption("Tip: Scroll down to see more")
 
-# make geo map
-# mollweide , orthographic , natural earth
-fig_geo = make_geo_map(
-    df_metri,
-    "REL_BURDEN",
-    "viridis",
-    height=300,
-    range_color=[0.0, 2.0],
-    legend_title="Relative Burden",
-    # proj = "orthographic",
-    proj=None,
-    col_bar_horiz=False,
-)
+# # make geo map
+# # mollweide , orthographic , natural earth
+# fig_geo = make_geo_map(
+#     df_metri,
+#     "REL_BURDEN",
+#     "viridis",
+#     height=300,
+#     range_color=[0.0, 2.0],
+#     legend_title="Relative Burden",
+#     # proj = "orthographic",
+#     proj=None,
+#     col_bar_horiz=False,
+# )
 
-df_scat = ss.df_metri_bl
-fig_strip = make_per_source_strip_plot(
-    df=df_scat, yvar="REL_BURDEN", height=230, log_y=True, y_title="Relative Burden"
-)
-fig_strip.add_hline(y=sel_thld, line_width=2, line_dash="dot", line_color="grey")
+# df_scat = ss.df_metri_bl
+# fig_strip = make_per_source_strip_plot(
+#     df=df_scat, yvar="REL_BURDEN", height=230, log_y=True, y_title="Relative Burden"
+# )
+# fig_strip.add_hline(y=sel_thld, line_width=2, line_dash="dot", line_color="grey")
 
-with m1:
-    with st.container(border=True, height=370):
-        st.caption("Mini-map (only top N countries from selection are highlighted)")
-        st.plotly_chart(fig_geo, width="stretch", config={"staticPlot": True})
+# with m1:
+#     with st.container(border=True, height=370):
+#         st.caption("Mini-map (only top N countries from selection are highlighted)")
+#         st.plotly_chart(fig_geo, width="stretch", config={"staticPlot": True})
 
-    with st.container(border=True, height=300):
-        st.caption("Overview of Relative Burden across countries")
-        st.plotly_chart(fig_strip, width="content")
+#     with st.container(border=True, height=300):
+#         st.caption("Overview of Relative Burden across countries")
+#         st.plotly_chart(fig_strip, width="content")
