@@ -102,4 +102,3 @@ def rm_if_stat_na_per_source(df_dat00, df_dat01, df_dat02, df_dat03, xvar):
     ).reset_index(drop=True)
 
     return df_dat00, df_dat01, df_dat02, df_dat03, dat_info
-

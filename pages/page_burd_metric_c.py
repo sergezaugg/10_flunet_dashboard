@@ -60,7 +60,7 @@ else:
     df_trace = filter_a_data_source(ss.df_trace_bl, sel_data_source)
 
 
-# keep only if 
+# keep only if
 df_metri = df_metri[df_metri["REL_BURDEN"] > sel_thld]
 
 # select top X

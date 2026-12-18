@@ -32,7 +32,9 @@ st.set_page_config(
 # load styles
 css = Path("styles/styles.css").read_text(encoding="utf-8")
 st.html(f"<style>{css}</style>")
-st.html(f"""<div class="app-label">v1.0.2 ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>""")
+st.html(
+    f"""<div class="app-label">v1.0.2 ◇ depl-{DEPLOY_MODE}<br>© 2026 Serge Zaugg</div>"""
+)
 st.logo(image="pics/z_logo_red.png", size="large", link="https://github.com/sergezaugg")
 pd.set_option("display.max_rows", 500)
 
@@ -41,18 +43,21 @@ pd.set_option("display.max_rows", 500)
 # Functions cached across sessions for the lifetime of the running app.
 # Cache of download_flunet_data() cleared on 'refresh', triggering re-run of data prep
 if "df_data" not in ss:
-
     # ------------------------------
     # initialize session state (constant values)
     ss.max_countries_in_plots = 20
 
-    # classic streamlit deploy : download and pre-process 
+    # classic streamlit deploy : download and pre-process
     if DEPLOY_MODE == "direct":
         config_file = os.getenv("PARAM_CONFIG", "config/params.json")
         with open(config_file, encoding="utf-8") as f:
             param_li = json.load(f)
-        df_dat_tmp, ts_download_tmp, sha256_download_tmp, dl_status_tmp = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
-        prep_li = prepare_flunet_data(df_dat_tmp, param_li, ts_download_tmp, sha256_download_tmp, dl_status_tmp)
+        df_dat_tmp, ts_download_tmp, sha256_download_tmp, dl_status_tmp = (
+            download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
+        )
+        prep_li = prepare_flunet_data(
+            df_dat_tmp, param_li, ts_download_tmp, sha256_download_tmp, dl_status_tmp
+        )
     # Docker deploy : get prepared data from docker volume
     elif DEPLOY_MODE == "data-service":
         # DATA_DIR = Path("D:/data")
@@ -67,14 +72,14 @@ if "df_data" not in ss:
         raise ValueError(f"Unknown DEPLOY_MODE: {DEPLOY_MODE}")
 
     # prep_li.keys()
-    ss.preproc_par     = prep_li["par_named"]
-    ss.ts_today        = prep_li["ts_download"]
-    ss.ts_download     = prep_li["ts_download"]
+    ss.preproc_par = prep_li["par_named"]
+    ss.ts_today = prep_li["ts_download"]
+    ss.ts_download = prep_li["ts_download"]
     ss.sha256_download = prep_li["sha256_download"]
-    ss.dl_status       = prep_li["dl_status"]
+    ss.dl_status = prep_li["dl_status"]
 
-    # quick fix 
-    prep_li["df_data"] = prep_li["df_data"].dropna(subset=["COUNTRY"]) 
+    # quick fix
+    prep_li["df_data"] = prep_li["df_data"].dropna(subset=["COUNTRY"])
 
     # ----------------------------------
     # initialize data dependent objects in ss

@@ -113,7 +113,6 @@ def make_mini_trace_slope(row, height_row, df_for_trace, xrange, stats_x_range):
     )
     # # plot latest vals (used to compute slope) in another color
     dfb = df_subset[df_subset["ISO_WEEKSTARTDATE"] > stats_x_range[0]]
-    fig.update_xaxes(showticklabels=False)
     fig.add_scatter(
         x=dfb["ISO_WEEKSTARTDATE"],
         y=dfb["INF_ALL"],
@@ -129,7 +128,7 @@ def make_mini_trace_slope(row, height_row, df_for_trace, xrange, stats_x_range):
         margin=dict(l=10, r=10, t=10, b=10), xaxis_title=None, yaxis_title=None
     )
     fig.update_xaxes(
-        showline=True, linewidth=0.8, mirror=True, range=xrange, showgrid=False
+        showline=True, linewidth=0.8, mirror=True, range=xrange, showgrid=False, showticklabels=False
     )
     fig.update_yaxes(
         showline=True, linewidth=0.8, mirror=True, rangemode="tozero", showgrid=False
@@ -174,8 +173,14 @@ def make_mini_trace_baseline(
         fig.update_layout(
             margin=dict(l=10, r=15, t=10, b=10), xaxis_title=None, yaxis_title=None
         )
-        fig.update_xaxes(showline=True, linewidth=0.8, mirror=True, range=trace_x_range, showgrid=False)
-        fig.update_xaxes(showticklabels=False)
+        fig.update_xaxes(
+            showline=True,
+            linewidth=0.8,
+            mirror=True,
+            range=trace_x_range,
+            showgrid=False,
+            showticklabels=False,
+        )
         fig.update_yaxes(
             showline=True,
             linewidth=0.8,
@@ -209,7 +214,6 @@ def make_bar_plot_pages_10_13(df, xvar, xlabel, height, colormap, range_color):
         x="COUNTRY",
         y=xvar,
         custom_data="CNTRY",
-        # text="ISO_WEEKSTARTDATE_str",
         orientation="v",
         height=height,
         width=130 + len(df) * 30,
@@ -221,13 +225,10 @@ def make_bar_plot_pages_10_13(df, xvar, xlabel, height, colormap, range_color):
     )
 
     fig.update_coloraxes(showscale=False)
-    # fig.update_xaxes(range=[-0.1, None])
     fig.update_traces(
         width=0.7,
-    )  #  marker_color=cc["traces"]["basic"])
+    )  
     fig.update_traces(hovertemplate=(f"%{{customdata[0]}}<br>{xlabel}: %{{x}}"))
-
-    # fig.update_xaxes(range=[0, x_max])
     fig.update_xaxes(side="top")
     fig.update_xaxes(tickangle=90)
     fig.update_xaxes(title=None)
@@ -235,7 +236,6 @@ def make_bar_plot_pages_10_13(df, xvar, xlabel, height, colormap, range_color):
     fig.update_layout(margin=dict(l=60, r=60, t=20, b=20))
     fig.update_xaxes(showline=True, linewidth=0.8, mirror=True)
     fig.update_yaxes(showline=True, linewidth=0.8, mirror=True)
-    # fig.update_traces(marker_color=cc["traces"]["hot"])
     return fig
 
 
