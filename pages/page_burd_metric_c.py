@@ -50,30 +50,27 @@ else:
 df_metri = select_top_n_highest_slope(df_metri, n=10000, sorting_var="REL_BURDEN")
 
 
-# st.write(df_metri.shape)
 
+# paginations 
 
-rows_per_page = 16
-total_pages = (len(df_metri) + rows_per_page - 1) // rows_per_page
+items_per_page = 16
+total_pages = (len(df_metri) + items_per_page - 1) // items_per_page
 
 with st.container(horizontal_alignment="right", border = True):
-    page = st.pagination(
-        num_pages=total_pages,
-        max_visible_pages=15
-        )
-
-start_idx = (page - 1) * rows_per_page
-end_idx = start_idx + rows_per_page
-
+    cp0, cp1, cp2 = st.columns([10, 10, 10])
+    cp0.text("Select a page " + "(" + str(items_per_page) + " plots per page)")
+    with cp1:
+        page = st.pagination(
+            num_pages=total_pages,
+            max_visible_pages=15,
+            width="content",
+            key = "k_page_burd01"
+            )
+    start_idx = (page - 1) * items_per_page
+    end_idx = start_idx + items_per_page
+    cp2.text("Rank " + str(start_idx+1) + " to " + str(end_idx))
+   
 df_metri_page = df_metri[start_idx:end_idx]
-
-# st.write(start_idx, end_idx)
-
-
-
-
-
-
 
 # ------------------
 # display
