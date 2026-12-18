@@ -9,11 +9,10 @@ from streamlit import session_state as ss
 
 from src.utils_pages import filter_a_data_source, select_top_n_highest_slope
 from src.utils_plots import (
-    make_geo_map,
     make_metric_items_baseline,
     make_mini_trace_baseline,
-    make_per_source_strip_plot,
 )
+
 
 with st.sidebar:
     st.markdown(""":primary[Countries with highest burden]""")
@@ -86,31 +85,8 @@ with st.container(border=False, height=680):
             )
 st.caption("Tip: Scroll down to see more")
 
-# # make geo map
-# # mollweide , orthographic , natural earth
-# fig_geo = make_geo_map(
-#     df_metri,
-#     "REL_BURDEN",
-#     "viridis",
-#     height=300,
-#     range_color=[0.0, 2.0],
-#     legend_title="Relative Burden",
-#     # proj = "orthographic",
-#     proj=None,
-#     col_bar_horiz=False,
-# )
 
-# df_scat = ss.df_metri_bl
-# fig_strip = make_per_source_strip_plot(
-#     df=df_scat, yvar="REL_BURDEN", height=230, log_y=True, y_title="Relative Burden"
-# )
-# fig_strip.add_hline(y=sel_thld, line_width=2, line_dash="dot", line_color="grey")
 
-# with m1:
-#     with st.container(border=True, height=370):
-#         st.caption("Mini-map (only top N countries from selection are highlighted)")
-#         st.plotly_chart(fig_geo, width="stretch", config={"staticPlot": True})
 
-#     with st.container(border=True, height=300):
-#         st.caption("Overview of Relative Burden across countries")
-#         st.plotly_chart(fig_strip, width="content")
+
+
