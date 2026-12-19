@@ -68,14 +68,6 @@ def prepre_for_pages_b(df, xvar):
 @st.cache_data
 def rm_if_stat_na_per_source(df_dat00, df_dat01, df_dat02, df_dat03, xvar):
     """Helper function to prepare data for geo pages"""
-    df_fresh = pd.DataFrame(
-        {
-            "SOURCE": ["aaaa"],
-            "SENTINEL": [df_dat00["COUNTRY"].nunique()],
-            "NONSENTINEL": [df_dat01["COUNTRY"].nunique()],
-            "NOTDEFINED": [df_dat02["COUNTRY"].nunique()],
-        }
-    )
 
     df_dat00 = prepre_for_pages_b(df_dat00, xvar=xvar)
     df_dat01 = prepre_for_pages_b(df_dat01, xvar=xvar)
@@ -92,8 +84,6 @@ def rm_if_stat_na_per_source(df_dat00, df_dat01, df_dat02, df_dat03, xvar):
     )
 
     # construct a small info data frame
-    # dat_info = pd.concat(
-    #     [df_fresh, df_with_slope], axis=0, ignore_index=True
     dat_info = (df_with_slope    
     ).T.reset_index()
     dat_info.columns = ["a", "b"]

@@ -6,7 +6,7 @@
 import streamlit as st
 from streamlit import session_state as ss
 
-c1, c2, c3 = st.columns([30, 30, 2])
+c1, c2 = st.columns([30, 30])
 with c1:
     with st.container(border=True):
         st.markdown("""
