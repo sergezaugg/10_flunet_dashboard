@@ -9,15 +9,11 @@ from streamlit import session_state as ss
 
 from src.utils_pages import filter_a_data_source, select_top_n_highest_slope
 from src.utils_plots import (
-    make_geo_map,
-    make_metric_items_slope,
-    make_mini_trace_slope,
-    make_per_source_strip_plot,
+    generate_minitrace_grid_trend
 )
 
 with st.sidebar:
     st.markdown(""":primary[Countries with highest trend]""")
-    # st.divider()
     all_recent_dates = pd.Series(
         ss.df_metri_ma["ISO_WEEKSTARTDATE"].unique()
     ).sort_values()
@@ -26,17 +22,6 @@ with st.sidebar:
         options=["COMBINED", "SENTINEL", "NONSENTINEL", "NOTDEFINED"],
         index=0,
         key="xcndhfgetr",
-    )
-    sel_top_n = st.select_slider(
-        "Top N to Display", options=[10, 20, 30], value=20, key="fgbbhjmn"
-    )
-    sel_thld = st.slider(
-        "Min Trend value to Display",
-        min_value=-200.0,
-        max_value=+200.0,
-        value=0.0,
-        step=10.0,
-        key="dfftzurqqffsxcv",
     )
     sel_date = st.select_slider(
         "Filter by recency",
@@ -51,6 +36,13 @@ df_metri_ma = ss.df_metri_ma[ss.df_metri_ma["ISO_WEEKSTARTDATE"] >= sel_date]
 # spec for COMBINED
 if sel_data_source == "COMBINED":
     df_metri = df_metri_ma[df_metri_ma["perc_change_is_max"] == True]
+    
+    # diagnostics 
+    # df_duplicates = df_metri[df_metri.duplicated(subset=["COUNTRY", "perc_change_is_max"],keep=False)]
+    # st.write(df_duplicates)
+    # quick fix (should go to upstream package)
+    df_metri = df_metri.drop_duplicates(subset=["COUNTRY", "perc_change_is_max"], keep="first")
+    
     # get correct traces via the merge-mask trick
     df_mask = df_metri[["COUNTRY", "ORIGIN_SOURCE"]]
     df_trace = df_mask.merge(
@@ -60,74 +52,43 @@ else:
     df_metri = filter_a_data_source(df_metri_ma, sel_data_source)
     df_trace = filter_a_data_source(ss.df_trace_ma, sel_data_source)
 
-
-# keep only if + percent change positive
-df_metri = df_metri[df_metri["PERC_CHANGE"] > sel_thld]
-
 # select top X
-df_metri = select_top_n_highest_slope(df_metri, n=sel_top_n, sorting_var="PERC_CHANGE")
+df_metri = select_top_n_highest_slope(df_metri, n=100000, sorting_var="PERC_CHANGE")
+
+
 
 
 # ------------------
-# display
+# paginations 
 
-rowheight = 150
+items_per_page = 16
+total_pages = (len(df_metri) + items_per_page - 1) // items_per_page
 
-prerend1 = [
-    make_mini_trace_slope(
-        row, rowheight, df_trace, ss.trace_x_range_ma, ss.stats_x_range_ma
+with st.container(horizontal=True, horizontal_alignment="center", gap = 100):
+    st.text("Select a page: " )
+    page = st.pagination(
+        num_pages=total_pages,
+        max_visible_pages=15,
+        width="content",
+        # key = "k_page_burd01"
+        )
+    start_idx = (page - 1) * items_per_page
+    end_idx = start_idx + items_per_page
+    st.text("Showing Rank " + str(start_idx+1) + " to " + str(end_idx))
+    st.caption("(" + str(items_per_page) + " plots per page)")
+
+df_metri_page = df_metri[start_idx:end_idx]
+
+st.divider()
+
+generate_minitrace_grid_trend(
+    df = df_metri_page, 
+    df_trace = df_trace, 
+    trace_x_range = ss.trace_x_range_ma, 
+    stats_x_range = ss.stats_x_range_ma,   
+    n_rows = 4, 
+    rowheight = 150
     )
-    for _, row in df_metri.iterrows()
-]
 
-# prepare the two main columns
-m0, m1 = st.columns([280, 250])
 
-# smart way to fill in by rows (using st columns )
-with m0:
-    with st.container(border=False, height=680):
-        c1, c2, c3, c4 = st.columns([50, 90, 50, 90])
-        col_pairs = [(c1, c2), (c3, c4)]
-        for i, row in df_metri.iterrows():
-            c_metric, c_plot = col_pairs[i % 2]
-            with c_metric:
-                make_metric_items_slope(row, height_row=rowheight)
-            with c_plot:
-                with st.container(border=True, height=rowheight):
-                    st.plotly_chart(
-                        prerend1[i], width="stretch", config={"staticPlot": True}
-                    )
-    st.caption("Tip: Scroll down to see more")
 
-# make geo map
-# mollweide , orthographic , natural earth
-fig_geo = make_geo_map(
-    df_metri,
-    "PERC_CHANGE",
-    "bluered",
-    height=300,
-    range_color=[-55, 55],
-    legend_title="Trend (Percent Change)",
-    # proj = "orthographic",
-    proj=None,
-    col_bar_horiz=False,
-)
-
-df_scat = ss.df_metri_ma
-fig_strip = make_per_source_strip_plot(
-    df=df_scat,
-    yvar="PERC_CHANGE",
-    height=230,
-    log_y=False,
-    y_title="Trend (Percent Change)",
-)
-fig_strip.add_hline(y=sel_thld, line_width=2, line_dash="dot", line_color="grey")
-
-with m1:
-    with st.container(border=True, height=370):
-        st.caption("Mini-map (only top N countries from selection are highlighted)")
-        st.plotly_chart(fig_geo, width="stretch", config={"staticPlot": True})
-
-    with st.container(border=True, height=300):
-        st.caption("Overview of Trend (Percent Change) across countries")
-        st.plotly_chart(fig_strip, width="content")

@@ -47,7 +47,7 @@ def filter_a_data_source(df, c):
 def select_top_n_highest_slope(df, n, sorting_var):
     """select top-n with highest slope in df"""
     df = df.dropna(subset=[sorting_var])
-    df = df.sort_values(sorting_var, ascending=False)
+    df = df.sort_values(by = [sorting_var, "COUNTRY"], ascending=False)
     df = df.iloc[0:n].reset_index(drop=True)
     return df
 

@@ -116,7 +116,7 @@ for key in list(st.session_state.keys()):
     st.session_state[key] = st.session_state[key]
 
 # debug
-# st.write(ss.df_trace_bl)
+# st.write(ss.df_metri_bl)
 
 # ------------------------------
 # build app's visible  frontend

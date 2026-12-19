@@ -9,8 +9,7 @@ from streamlit import session_state as ss
 
 from src.utils_pages import filter_a_data_source, select_top_n_highest_slope
 from src.utils_plots import (
-    make_metric_items_baseline,
-    make_mini_trace_baseline,
+    generate_minitrace_grid_burden
 )
 
 with st.sidebar:
@@ -37,6 +36,13 @@ df_metri_bl = ss.df_metri_bl[ss.df_metri_bl["ISO_WEEKSTARTDATE"] >= sel_date]
 # spec for COMBINED
 if sel_data_source == "COMBINED":
     df_metri = df_metri_bl[df_metri_bl["rel_burden_is_max"] == True]
+
+    # diagnostics 
+    # df_duplicates = df_metri[df_metri.duplicated(subset=["COUNTRY", "rel_burden_is_max"],keep=False)]
+    # st.write(df_duplicates)
+    # quick fix (should go to upstream package)
+    df_metri = df_metri.drop_duplicates(subset=["COUNTRY", "rel_burden_is_max"], keep="first")
+
     # get correct traces via the merge-mask trick
     df_mask = df_metri[["COUNTRY", "ORIGIN_SOURCE"]]
     df_trace = df_mask.merge(
@@ -50,45 +56,38 @@ else:
 df_metri = select_top_n_highest_slope(df_metri, n=10000, sorting_var="REL_BURDEN")
 
 
-
+# ------------------
 # paginations 
 
+# st.write(len(df_metri))
 items_per_page = 16
 total_pages = (len(df_metri) + items_per_page - 1) // items_per_page
+# total_pages = 5
+# st.write(total_pages)
 
-with st.container(horizontal_alignment="right", border = True):
-    cp0, cp1, cp2 = st.columns([10, 10, 10])
-    cp0.text("Select a page " + "(" + str(items_per_page) + " plots per page)")
-    with cp1:
-        page = st.pagination(
-            num_pages=total_pages,
-            max_visible_pages=15,
-            width="content",
-            key = "k_page_burd01"
-            )
+with st.container(horizontal=True, horizontal_alignment="center", gap = 100):
+    st.text("Select a page: " )
+    page = st.pagination(
+        num_pages=total_pages,
+        max_visible_pages=15,
+        width="content",
+        # key = "k_page_burd01"
+        )
     start_idx = (page - 1) * items_per_page
     end_idx = start_idx + items_per_page
-    cp2.text("Rank " + str(start_idx+1) + " to " + str(end_idx))
-   
+    st.text("Showing Rank " + str(start_idx+1) + " to " + str(end_idx))
+    st.caption("(" + str(items_per_page) + " plots per page)")
+
 df_metri_page = df_metri[start_idx:end_idx]
 
-# ------------------
-# display
+st.divider()
 
-rowheight = 150
-
-# smart way to fill in by rows (using st columns )
-with st.container(border=False, height=680):
-    c1, c2, c3, c4, c5, c6, c7, c8 = st.columns([50, 100, 50, 100, 50, 100, 50, 100])
-    col_pairs = [(c1, c2), (c3, c4), (c5, c6), (c7, c8)]
-    for i, row in df_metri_page.iterrows():
-        c_metric, c_plot = col_pairs[i % 4]
-        with c_metric:
-            make_metric_items_baseline(row, rowheight)
-        with c_plot:
-            make_mini_trace_baseline(
-                row, rowheight, df_trace, ss.trace_x_range_bl, ss.stats_x_range_bl
-            )
-
-
+generate_minitrace_grid_burden(
+    df = df_metri_page, 
+    df_trace = df_trace, 
+    trace_x_range = ss.trace_x_range_bl, 
+    stats_x_range = ss.stats_x_range_bl,   
+    n_rows = 4, 
+    rowheight = 150
+    )
 
