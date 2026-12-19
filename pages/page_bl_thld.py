@@ -26,7 +26,7 @@ def keep_n_most_recent_weeks_2(df, ref_date, keep_n_weeks):
 
 
 # build control items in sidebar
-indx = int(np.where(ss.ALL_COUNTRIES == "CHE")[0][0])
+indx = int(np.where(ss.ALL_COUNTRIES == "ESP")[0][0])
 with st.sidebar:
     st.markdown(""":primary[Technical diagnostics HBT] """)
     # st.divider()
