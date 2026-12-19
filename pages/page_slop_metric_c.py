@@ -9,7 +9,8 @@ from streamlit import session_state as ss
 
 from src.utils_pages import filter_a_data_source, select_top_n_highest_slope
 from src.utils_plots import (
-    generate_minitrace_grid_trend
+    generate_minitrace_grid_trend,
+    make_pagination_bar
 )
 
 with st.sidebar:
@@ -37,9 +38,6 @@ df_metri_ma = ss.df_metri_ma[ss.df_metri_ma["ISO_WEEKSTARTDATE"] >= sel_date]
 if sel_data_source == "COMBINED":
     df_metri = df_metri_ma[df_metri_ma["perc_change_is_max"] == True]
     
-    # diagnostics 
-    # df_duplicates = df_metri[df_metri.duplicated(subset=["COUNTRY", "perc_change_is_max"],keep=False)]
-    # st.write(df_duplicates)
     # quick fix (should go to upstream package)
     df_metri = df_metri.drop_duplicates(subset=["COUNTRY", "perc_change_is_max"], keep="first")
     
@@ -56,31 +54,15 @@ else:
 df_metri = select_top_n_highest_slope(df_metri, n=100000, sorting_var="PERC_CHANGE")
 
 
-
-
-# ------------------
 # paginations 
-
 items_per_page = 16
 total_pages = (len(df_metri) + items_per_page - 1) // items_per_page
-
-with st.container(horizontal=True, horizontal_alignment="center", gap = 100):
-    st.text("Select a page: " )
-    page = st.pagination(
-        num_pages=total_pages,
-        max_visible_pages=15,
-        width="content",
-        # key = "k_page_burd01"
-        )
-    start_idx = (page - 1) * items_per_page
-    end_idx = start_idx + items_per_page
-    st.text("Showing Rank " + str(start_idx+1) + " to " + str(end_idx))
-    st.caption("(" + str(items_per_page) + " plots per page)")
-
+start_idx, end_idx = make_pagination_bar(total_pages = total_pages, it_per_page = items_per_page)
 df_metri_page = df_metri[start_idx:end_idx]
 
 st.divider()
 
+# display 
 generate_minitrace_grid_trend(
     df = df_metri_page, 
     df_trace = df_trace, 
