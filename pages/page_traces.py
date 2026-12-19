@@ -54,15 +54,6 @@ outcome_labels = {
     "POSITIVITY": "Flu positivity [%]",
 }
 
-# with st.sidebar:
-#     outcome_var = st.radio(
-#         label="Select Outcome Metric",
-#         options=["INF_ALL", "POSITIVITY"],
-#         index=0,
-#         format_func=lambda x: outcome_labels[x],
-#         key="k_who_07",
-#     )
-
 outcome_var = "INF_ALL"
 
 # exclude all from "ORIGIN_SOURCE" level if too few non-na
@@ -92,3 +83,4 @@ with c1:
         st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
     st.caption("Tip: You can select up to 10 countries on the sidebar")
     st.caption("Tip: Plots are interactive and zoomable")
+
