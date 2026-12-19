@@ -53,6 +53,9 @@ else:
 # select top X
 df_metri = select_top_n_highest_slope(df_metri, n=100000, sorting_var="PERC_CHANGE")
 
+if len(df_metri) < 1:
+    st.warning("Nothing to show, please change selection in sidebar", width = 600)
+    st.stop()
 
 # paginations 
 items_per_page = 16

@@ -53,6 +53,9 @@ else:
 # still use because it ranks and handles nas 
 df_metri = select_top_n_highest_slope(df_metri, n=10000, sorting_var="REL_BURDEN")
 
+if len(df_metri) < 1:
+    st.warning("Nothing to show, please change selection in sidebar", width = 600)
+    st.stop()
 
 # paginations 
 items_per_page = 16
