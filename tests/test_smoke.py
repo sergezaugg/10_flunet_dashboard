@@ -8,27 +8,26 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
-# Project root (one level above tests/)
 ROOT = Path(__file__).resolve().parent.parent
-
-files = [
-    "app.py",
-]
-
 
 def test_streamlit_apps():
 
-    for file in files:
-        filepath = ROOT / file
+    app = AppTest.from_file(str(ROOT / "app.py"),default_timeout=60).run()
+    if app.exception:
+        raise RuntimeError(
+            f"Streamlit app failed: {[e.message for e in app.exception]}"
+        )
 
-        print(f"Testing {filepath}...")
+    pages = sorted((ROOT / "pages").glob("*.py"))
 
-        app = AppTest.from_file(str(filepath), default_timeout=60).run()
-
+    for page_file in pages:
+        page_path = f"pages/{page_file.name}"
+        print(f"Testing {page_path}...")
+        app.switch_page(page_path=page_path).run()
         if app.exception:
-            for error in app.exception:
-                print(error.message)
+            raise RuntimeError(
+                f"Streamlit page failed: {page_file.name}: "
+                f"{[e.message for e in app.exception]}"
+            )
 
-            raise RuntimeError(f"Streamlit app failed: {file}")
-
-    print("All smoke tests passed!")
+        
