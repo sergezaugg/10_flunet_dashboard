@@ -32,3 +32,25 @@ with c1:
         Serge Zaugg ( 
         [GitHub](https://github.com/sergezaugg))
         """)
+
+with c2:
+
+    with st.container(border=True):
+        st.markdown("""
+        #### Analysis Methods:  
+        For detailed methods description please consult documentation of dedicated Python package on GitHub 
+
+        GitHub Link: [10_flunet_preprocessing](https://github.com/sergezaugg/10_flunet_preprocessing)
+
+        Here a brief Summary:
+
+        Historical Baseline Threshold (HBT) attempts to estimate the expected upper range of normal (out-of-season) weekly fluctuations, while accounting 
+        for missing values and avoiding unrealistically low baselines.
+        The **Trend** measures the weekly rate of change in cases relative to the HBT, based on 
+        recent data, and is expressed as percent change per week.
+        The **Burden** measures the average recent case count relative to the HBT, 
+        expressed as a ratio where values above 1 indicate case levels exceeding HBT.
+
+
+        """)
+
