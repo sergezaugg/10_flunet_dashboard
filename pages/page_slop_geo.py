@@ -98,12 +98,14 @@ with c0:
                 "displayModeBar": False,
             },
         )
-with c0:
-    with st.container(border=True, height=350):
-        if df_dat_map.shape[0] > 0:
-            st.plotly_chart(fig_bar)
+
 with c1:
-    with st.container(border=True, height=750 + 15):
+    with st.container(border=True, height=400):
         # st.text("Data prep summary" )
         st.caption("""Data Preparation Summary""")
         st.dataframe(dat_info, hide_index=True)
+
+# with c0:
+with st.container(border=True, height=350):
+    if df_dat_map.shape[0] > 0:
+        st.plotly_chart(fig_bar)
