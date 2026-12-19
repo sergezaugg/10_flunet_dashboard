@@ -17,6 +17,7 @@
     margin-left: auto;
     margin-right: auto;
     box-sizing: border-box;
+    height: 90vh; 
 }
 
 [data-testid="stMainBlockContainer"] {
