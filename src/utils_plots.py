@@ -263,33 +263,6 @@ def make_a_b_area_plot(df_plot, area_cutoff, col_a, col_b):
     return fig
 
 
-# @st.cache_data
-# def make_per_source_strip_plot(df, yvar, height, log_y, y_title):
-#     """ """
-#     fig = px.strip(
-#         df,
-#         x="ORIGIN_SOURCE",
-#         y=yvar,
-#         log_y=log_y,
-#         height=height,
-#         labels={yvar: y_title},
-#     )
-#     fig.update_layout(
-#         margin=dict(l=10, r=120, t=10, b=1),
-#         paper_bgcolor="black",
-#         plot_bgcolor="black",
-#         yaxis=dict(side="right"),
-#     )
-#     fig.update_xaxes(showline=True, linewidth=0.8, mirror=True, title_text=None)
-#     fig.update_yaxes(showline=True, linewidth=0.8, mirror=True)
-#     return fig
-
-
-
-
-
-
-
 # -----------------
 # metrics and mini-traces
 
@@ -404,8 +377,7 @@ def make_mini_trace_baseline(row, height_row, df_for_trace, trace_x_range, stats
         x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red"
     )
     return(fig)
-
-        
+       
 def make_pagination_bar(total_pages, it_per_page):
     with st.container(horizontal=True, horizontal_alignment="center", gap = 100):
         st.text("Select a page: " )
@@ -419,7 +391,6 @@ def make_pagination_bar(total_pages, it_per_page):
         st.text("Showing Rank " + str(start_idx+1) + " to " + str(end_idx))
         st.caption("(" + str(it_per_page) + " plots per page)")
         return start_idx, end_idx
-
 
 @st.cache_data
 def generate_minitrace_grid_burden(df, df_trace, trace_x_range, stats_x_range, n_rows = 4, rowheight = 150):
