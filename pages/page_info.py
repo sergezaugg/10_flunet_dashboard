@@ -4,6 +4,7 @@
 # --------------------
 
 import streamlit as st
+from streamlit import session_state as ss
 
 c1, c2, c3 = st.columns([30, 30, 2])
 with c1:
@@ -53,4 +54,11 @@ with c2:
 
 
         """)
+
+
+    with st.container(border=True):
+        st.markdown("""
+        #### Analysis Parameters:  
+        """)
+        st.write(ss.preproc_par)
 
