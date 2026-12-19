@@ -60,8 +60,6 @@ df01 = ss.df_metri_bl[
 df01 = filter_a_data_source(df01, sel_data_source)
 df01 = filter_a_country(df01, selected_country)
 
-# st.write(df01)
-
 if df_plot.shape[0] > 0 and df01["INF_ALL_QUANT"].shape[0] > 0:
     fig = px.line(
         df_plot,
@@ -69,8 +67,6 @@ if df_plot.shape[0] > 0 and df01["INF_ALL_QUANT"].shape[0] > 0:
         y="INF_ALL",
         height=400,
     )
-
-    # st.write(df01["INF_ALL_QUANT"])
 
     qua = df01["INF_ALL_QUANT"].item()
     mad = df01["INF_ALL_MAD"].item()

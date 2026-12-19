@@ -12,7 +12,6 @@ from src.utils_plots import make_bar_plot_pages_10_13, make_geo_map
 
 with st.sidebar:
     st.markdown(""":primary[Geo distribution trend]""")
-    # st.divider()
     source_options = [
         "COMBINED",
         "SENTINEL",
@@ -105,7 +104,6 @@ with c1:
         st.caption("""Data Preparation Summary""")
         st.dataframe(dat_info, hide_index=True)
 
-# with c0:
 with st.container(border=True, height=350):
     if df_dat_map.shape[0] > 0:
         st.plotly_chart(fig_bar)

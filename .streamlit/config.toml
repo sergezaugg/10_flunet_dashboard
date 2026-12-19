@@ -5,17 +5,15 @@ primaryColor = "#ee2a2a"
 backgroundColor = "#000000"
 secondaryBackgroundColor = "#111111"
 textColor = "#ffffff"
-
 borderColor = "#555755"
 dataframeHeaderBackgroundColor = "#1F2128"
-
 font = "sans serif"
 headingFont = "sans serif"
 codeFont = "monospace"
-
 metricValueFontSize = "1.5rem" 
 metricValueFontWeight = 400
 
+showSidebarBorder = false
 
 
 
