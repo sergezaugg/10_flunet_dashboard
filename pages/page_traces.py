@@ -12,7 +12,6 @@ from src.utils_plots import make_facet_line_plot
 # filter by region
 with st.sidebar:
     st.markdown(""":primary[Explore flu across countries]""")
-    # st.divider()
     who_regions = st.multiselect(
         "Pre-select WHO Regions",
         options=ss.WHOREGION_levels.tolist(),
@@ -20,8 +19,6 @@ with st.sidebar:
         key="k_who_01",
     )
     country_info_temp = st.empty()
-
-# st.write(who_regions)
 
 # apply user's data filter to data
 df_plot_temp, n_countries_temp = filter_data_region(
@@ -31,8 +28,6 @@ df_plot_temp, n_countries_temp = filter_data_region(
     itz_regions=ss.ITZ_levels,
 )
 country_info_temp.text(f"N Countries = {n_countries_temp[0]}")
-
-# st.write(df_plot_temp)
 
 # filter by country
 all_countries = df_plot_temp["COUNTRY"].unique()
@@ -73,7 +68,6 @@ if n_countries[0] > ss.max_countries_in_plots:
 country_info.text(f"N Countries = {n_countries[0]}")
 
 # plot
-# fig = make_facet_line_plot(df = df_plot, n_countr = n_countries[0], outcome = "INF_ALL")
 fig = make_facet_line_plot(
     df=df_plot, n_countr=n_countries[0], outcome=outcome_var, label_dict=outcome_labels
 )

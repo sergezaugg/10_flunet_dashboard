@@ -18,7 +18,6 @@ indx = int(np.where(ss.ALL_COUNTRIES == "CHE")[0][0])
 # build control items in sidebar
 with st.sidebar:
     st.markdown(""":primary[Temporal patterns type A/B] """)
-    # st.divider()
     selected_country = st.selectbox(
         "Choose a Country:",
         options=ss.ALL_COUNTRIES,

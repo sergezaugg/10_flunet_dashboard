@@ -12,7 +12,6 @@ from src.utils_plots import make_bar_plot_pages_10_13, make_geo_map
 
 with st.sidebar:
     st.markdown(""":primary[Geo distribution burden]""")
-    # st.divider()
     source_options = [
         "COMBINED",
         "SENTINEL",
