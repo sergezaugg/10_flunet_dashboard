@@ -36,9 +36,7 @@
 # ruff rule SIM118
 
 
-
-
-#------------------------------------
+# ------------------------------------
 # detect unused functions, attributes etc.
 # pip install vulture
 # vulture .

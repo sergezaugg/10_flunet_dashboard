@@ -54,14 +54,16 @@ outcome_labels = {
     "POSITIVITY": "Flu positivity [%]",
 }
 
-with st.sidebar:
-    outcome_var = st.radio(
-        label="Select Outcome Metric",
-        options=["INF_ALL", "POSITIVITY"],
-        index=0,
-        format_func=lambda x: outcome_labels[x],
-        key="k_who_07",
-    )
+# with st.sidebar:
+#     outcome_var = st.radio(
+#         label="Select Outcome Metric",
+#         options=["INF_ALL", "POSITIVITY"],
+#         index=0,
+#         format_func=lambda x: outcome_labels[x],
+#         key="k_who_07",
+#     )
+
+outcome_var = "INF_ALL"
 
 # exclude all from "ORIGIN_SOURCE" level if too few non-na
 df_plot = df_plot.groupby("ORIGIN_SOURCE").filter(

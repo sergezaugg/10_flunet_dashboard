@@ -47,7 +47,7 @@ def filter_a_data_source(df, c):
 def select_top_n_highest_slope(df, n, sorting_var):
     """select top-n with highest slope in df"""
     df = df.dropna(subset=[sorting_var])
-    df = df.sort_values(sorting_var, ascending=False)
+    df = df.sort_values(by = [sorting_var, "COUNTRY"], ascending=False)
     df = df.iloc[0:n].reset_index(drop=True)
     return df
 
@@ -68,14 +68,6 @@ def prepre_for_pages_b(df, xvar):
 @st.cache_data
 def rm_if_stat_na_per_source(df_dat00, df_dat01, df_dat02, df_dat03, xvar):
     """Helper function to prepare data for geo pages"""
-    df_fresh = pd.DataFrame(
-        {
-            "SOURCE": ["Fresh"],
-            "SENTINEL": [df_dat00["COUNTRY"].nunique()],
-            "NONSENTINEL": [df_dat01["COUNTRY"].nunique()],
-            "NOTDEFINED": [df_dat02["COUNTRY"].nunique()],
-        }
-    )
 
     df_dat00 = prepre_for_pages_b(df_dat00, xvar=xvar)
     df_dat01 = prepre_for_pages_b(df_dat01, xvar=xvar)
@@ -92,14 +84,12 @@ def rm_if_stat_na_per_source(df_dat00, df_dat01, df_dat02, df_dat03, xvar):
     )
 
     # construct a small info data frame
-    dat_info = pd.concat(
-        [df_fresh, df_with_slope], axis=0, ignore_index=True
+    dat_info = (df_with_slope    
     ).T.reset_index()
-    dat_info.columns = ["a", "b", "c"]
+    dat_info.columns = ["a", "b"]
     dat_info.columns = dat_info.loc[dat_info["a"] == "SOURCE"].iloc[0]
     dat_info = dat_info.drop(
         dat_info.index[dat_info["SOURCE"] == "SOURCE"][0]
     ).reset_index(drop=True)
 
     return df_dat00, df_dat01, df_dat02, df_dat03, dat_info
-

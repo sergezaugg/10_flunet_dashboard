@@ -97,14 +97,14 @@ with c0:
                 "displayModeBar": False,
             },
         )
-with c0:
-    with st.container(border=True, height=350):
-        if df_dat_map.shape[0] > 0:
-            st.plotly_chart(fig_bar, width="stretch", config={"displayModeBar": False})
+
 with c1:
-    with st.container(border=True, height=750 + 15):
+    with st.container(border=True, height=400):
         # st.text("Data prep summary" )
         st.caption("""Data Preparation Summary""")
         st.dataframe(dat_info, hide_index=True)
-        st.caption("Fresh: At least 1 value in recent range")
-        st.caption("Analysable: Enough recent data for stats")
+
+# with c1:
+with st.container(border=True, height=350):
+    if df_dat_map.shape[0] > 0:
+        st.plotly_chart(fig_bar, width="stretch", config={"displayModeBar": False})

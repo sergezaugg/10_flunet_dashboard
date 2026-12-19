@@ -1,0 +1,4 @@
+flunet_preproc @ https://github.com/sergezaugg/10_flunet_preprocessing/releases/download/v1.0.11/flunet_preproc-1.0.11-py3-none-any.whl
+streamlit
+altair
+plotly

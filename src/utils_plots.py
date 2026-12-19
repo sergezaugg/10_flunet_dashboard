@@ -89,117 +89,6 @@ def make_facet_line_plot(df, n_countr, outcome, label_dict):
 
 
 @st.cache_data
-def make_metric_items_slope(row, height_row):
-    with st.container(border=True, height=height_row):
-        st.markdown(
-            f"<span style='font-size:15px'>{row['COUNTRY']} </span>"
-            f"<span style='font-size:13px; color:grey'>{'Trend'}<br></span>"
-            f"<span style='font-size:24px'>{f'{int(row['PERC_CHANGE']):+d} %'}<br></span>"
-            f"<span style='font-size:13px; color:grey'>{row['ISO_WEEKSTARTDATE'].strftime('%Y-%m-%d')}<br></span>"
-            f"<span style='font-size:13px; color:grey'>{row['ORIGIN_SOURCE'][:8]}<br></span>",
-            unsafe_allow_html=True,
-        )
-
-
-@st.cache_data
-def make_mini_trace_slope(row, height_row, df_for_trace, xrange, stats_x_range):
-    df_subset = df_for_trace[df_for_trace["COUNTRY"] == row["COUNTRY"]]
-    fig = px.line(
-        df_subset,
-        x="ISO_WEEKSTARTDATE",
-        y="INF_ALL",
-        height=int(0.75 * height_row),
-        color_discrete_sequence=[cc["traces"]["basic"]],
-    )
-    # # plot latest vals (used to compute slope) in another color
-    dfb = df_subset[df_subset["ISO_WEEKSTARTDATE"] > stats_x_range[0]]
-    fig.update_xaxes(showticklabels=False)
-    fig.add_scatter(
-        x=dfb["ISO_WEEKSTARTDATE"],
-        y=dfb["INF_ALL"],
-        mode="lines",
-        line=dict(color=cc["traces"]["hot"]),
-        showlegend=False,
-    )
-    fig.add_hline(
-        y=row["INF_ALL_BASELINE"], line_width=1, line_dash="dot", line_color="green"
-    )
-    fig.add_vline(x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red")
-    fig.update_layout(
-        margin=dict(l=10, r=10, t=10, b=10), xaxis_title=None, yaxis_title=None
-    )
-    fig.update_xaxes(
-        showline=True, linewidth=0.8, mirror=True, range=xrange, showgrid=False
-    )
-    fig.update_yaxes(
-        showline=True, linewidth=0.8, mirror=True, rangemode="tozero", showgrid=False
-    )
-    return fig
-
-
-@st.cache_data
-def make_metric_items_baseline(row, height_row):
-    with st.container(border=True, height=height_row):
-        st.markdown(
-            f"<span style='font-size:15px'>{row['COUNTRY']} </span>"
-            f"<span style='font-size:13px; color:grey'>{'Burden'}<br></span>"
-            f"<span style='font-size:24px'>{np.round(row['REL_BURDEN'], 1)}<br></span>"
-            f"<span style='font-size:13px; color:grey'>{row['ISO_WEEKSTARTDATE'].strftime('%Y-%m-%d')}<br></span>"
-            f"<span style='font-size:13px; color:grey'>{row['ORIGIN_SOURCE'][:8]}<br></span>",
-            unsafe_allow_html=True,
-        )
-
-
-@st.cache_data
-def make_mini_trace_baseline(
-    row, height_row, df_for_trace, trace_x_range, stats_x_range
-):
-    with st.container(border=True, height=height_row):
-        df_subset = df_for_trace[df_for_trace["COUNTRY"] == row["COUNTRY"]]
-        fig = px.line(
-            df_subset,
-            x="ISO_WEEKSTARTDATE",
-            y="INF_ALL",
-            height=int(0.75 * height_row),
-            color_discrete_sequence=[cc["traces"]["basic"]],
-        )
-        dfb = df_subset[df_subset["ISO_WEEKSTARTDATE"] > stats_x_range[0]]
-        fig.add_scatter(
-            x=dfb["ISO_WEEKSTARTDATE"],
-            y=dfb["INF_ALL"],
-            mode="lines",
-            line=dict(color=cc["traces"]["hot"]),
-            showlegend=False,
-        )
-        fig.update_layout(
-            margin=dict(l=10, r=15, t=10, b=10), xaxis_title=None, yaxis_title=None
-        )
-        fig.update_xaxes(showline=True, linewidth=0.8, mirror=True, range=trace_x_range)
-        fig.update_yaxes(
-            showline=True,
-            linewidth=0.8,
-            mirror=True,
-            rangemode="tozero",
-        )
-        fig.add_hline(
-            y=row["INF_ALL_BASELINE"], line_width=1, line_dash="dot", line_color="green"
-        )
-        fig.add_hrect(
-            y0=0.0,
-            y1=row["INF_ALL_BASELINE"],
-            fillcolor="pink",
-            opacity=0.10,
-            line_width=0,
-            layer="below",
-        )
-        fig.add_vline(
-            x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red"
-        )
-
-        st.plotly_chart(fig, width="stretch", config={"staticPlot": True})
-
-
-@st.cache_data
 def make_bar_plot_pages_10_13(df, xvar, xlabel, height, colormap, range_color):
 
     fig = px.bar(
@@ -207,7 +96,6 @@ def make_bar_plot_pages_10_13(df, xvar, xlabel, height, colormap, range_color):
         x="COUNTRY",
         y=xvar,
         custom_data="CNTRY",
-        # text="ISO_WEEKSTARTDATE_str",
         orientation="v",
         height=height,
         width=130 + len(df) * 30,
@@ -219,13 +107,10 @@ def make_bar_plot_pages_10_13(df, xvar, xlabel, height, colormap, range_color):
     )
 
     fig.update_coloraxes(showscale=False)
-    # fig.update_xaxes(range=[-0.1, None])
     fig.update_traces(
         width=0.7,
-    )  #  marker_color=cc["traces"]["basic"])
+    )  
     fig.update_traces(hovertemplate=(f"%{{customdata[0]}}<br>{xlabel}: %{{x}}"))
-
-    # fig.update_xaxes(range=[0, x_max])
     fig.update_xaxes(side="top")
     fig.update_xaxes(tickangle=90)
     fig.update_xaxes(title=None)
@@ -233,7 +118,6 @@ def make_bar_plot_pages_10_13(df, xvar, xlabel, height, colormap, range_color):
     fig.update_layout(margin=dict(l=60, r=60, t=20, b=20))
     fig.update_xaxes(showline=True, linewidth=0.8, mirror=True)
     fig.update_yaxes(showline=True, linewidth=0.8, mirror=True)
-    # fig.update_traces(marker_color=cc["traces"]["hot"])
     return fig
 
 
@@ -379,23 +263,166 @@ def make_a_b_area_plot(df_plot, area_cutoff, col_a, col_b):
     return fig
 
 
-@st.cache_data
-def make_per_source_strip_plot(df, yvar, height, log_y, y_title):
-    """ """
-    fig = px.strip(
-        df,
-        x="ORIGIN_SOURCE",
-        y=yvar,
-        log_y=log_y,
-        height=height,
-        labels={yvar: y_title},
+# -----------------
+# metrics and mini-traces
+
+# @st.cache_data
+def make_metric_items_slope(row, height_row):
+    with st.container(border=True, height=height_row):
+        st.markdown(
+            f"<span style='font-size:15px'>{row['COUNTRY']} </span>"
+            f"<span style='font-size:13px; color:grey'>{'Trend'}<br></span>"
+            f"<span style='font-size:24px'>{f'{int(row['PERC_CHANGE']):+d} %'}<br></span>"
+            f"<span style='font-size:13px; color:grey'>{row['ISO_WEEKSTARTDATE'].strftime('%Y-%m-%d')}<br></span>"
+            f"<span style='font-size:13px; color:grey'>{row['ORIGIN_SOURCE'][:8]}<br></span>",
+            unsafe_allow_html=True,
+        )
+
+# @st.cache_data
+def make_mini_trace_slope(row, height_row, df_for_trace, xrange, stats_x_range):
+    df_subset = df_for_trace[df_for_trace["COUNTRY"] == row["COUNTRY"]]
+    df_subset = df_subset.sort_values(by = "ISO_WEEKSTARTDATE") # quick fix
+    fig = px.line(
+        df_subset,
+        x="ISO_WEEKSTARTDATE",
+        y="INF_ALL",
+        height=int(0.75 * height_row),
+        color_discrete_sequence=[cc["traces"]["basic"]],
+    )
+    # # plot latest vals (used to compute slope) in another color
+    dfb = df_subset[df_subset["ISO_WEEKSTARTDATE"] > stats_x_range[0]]
+    fig.add_scatter(
+        x=dfb["ISO_WEEKSTARTDATE"],
+        y=dfb["INF_ALL"],
+        mode="lines",
+        line=dict(color=cc["traces"]["hot"]),
+        showlegend=False,
+    )
+    fig.add_hline(
+        y=row["INF_ALL_BASELINE"], line_width=1, line_dash="dot", line_color="green"
+    )
+    fig.add_vline(x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red")
+    fig.update_layout(
+        margin=dict(l=10, r=10, t=10, b=10), xaxis_title=None, yaxis_title=None
+    )
+    fig.update_xaxes(
+        showline=True, linewidth=0.8, mirror=True, range=xrange, showgrid=False, showticklabels=False
+    )
+    fig.update_yaxes(
+        showline=True, linewidth=0.8, mirror=True, rangemode="tozero", showgrid=False
+    )
+    return fig
+
+# @st.cache_data
+def make_metric_items_baseline(row, height_row):
+    with st.container(border=True, height=height_row):
+        st.markdown(
+            f"<span style='font-size:15px'>{row['COUNTRY']} </span>"
+            f"<span style='font-size:13px; color:grey'>{'Burden'}<br></span>"
+            f"<span style='font-size:24px'>{np.round(row['REL_BURDEN'], 1)}<br></span>"
+            f"<span style='font-size:13px; color:grey'>{row['ISO_WEEKSTARTDATE'].strftime('%Y-%m-%d')}<br></span>"
+            f"<span style='font-size:13px; color:grey'>{row['ORIGIN_SOURCE'][:8]}<br></span>",
+            unsafe_allow_html=True,
+        )
+
+# @st.cache_data
+def make_mini_trace_baseline(row, height_row, df_for_trace, trace_x_range, stats_x_range):
+    df_subset = df_for_trace[df_for_trace["COUNTRY"] == row["COUNTRY"]]
+    df_subset = df_subset.sort_values(by = "ISO_WEEKSTARTDATE") # quick fix
+    fig = px.line(
+        df_subset,
+        x="ISO_WEEKSTARTDATE",
+        y="INF_ALL",
+        height=int(0.75 * height_row),
+        color_discrete_sequence=[cc["traces"]["basic"]],
+    )
+    dfb = df_subset[df_subset["ISO_WEEKSTARTDATE"] > stats_x_range[0]]
+    fig.add_scatter(
+        x=dfb["ISO_WEEKSTARTDATE"],
+        y=dfb["INF_ALL"],
+        mode="lines",
+        line=dict(color=cc["traces"]["hot"]),
+        showlegend=False,
     )
     fig.update_layout(
-        margin=dict(l=10, r=120, t=10, b=1),
-        paper_bgcolor="black",
-        plot_bgcolor="black",
-        yaxis=dict(side="right"),
+        margin=dict(l=10, r=15, t=10, b=10), xaxis_title=None, yaxis_title=None
     )
-    fig.update_xaxes(showline=True, linewidth=0.8, mirror=True, title_text=None)
-    fig.update_yaxes(showline=True, linewidth=0.8, mirror=True)
-    return fig
+    fig.update_xaxes(
+        showline=True,
+        linewidth=0.8,
+        mirror=True,
+        range=trace_x_range,
+        showgrid=False,
+        showticklabels=False,
+    )
+    fig.update_yaxes(
+        showline=True,
+        linewidth=0.8,
+        mirror=True,
+        rangemode="tozero",
+        showgrid=False,
+    )
+    fig.add_hline(
+        y=row["INF_ALL_BASELINE"], line_width=1, line_dash="dot", line_color="green"
+    )
+    fig.add_hrect(
+        y0=0.0,
+        y1=row["INF_ALL_BASELINE"],
+        fillcolor="pink",
+        opacity=0.10,
+        line_width=0,
+        layer="below",
+    )
+    fig.add_vline(
+        x=stats_x_range[0], line_width=1, line_dash="dot", line_color="red"
+    )
+    return(fig)
+       
+def make_pagination_bar(total_pages, it_per_page):
+    with st.container(horizontal=True, horizontal_alignment="center", gap = 100):
+        st.text("Select a page: " )
+        page = st.pagination(
+            num_pages=total_pages,
+            max_visible_pages=15,
+            width="content",
+            )
+        start_idx = (page - 1) * it_per_page
+        end_idx = start_idx + it_per_page
+        st.text("Showing Rank " + str(start_idx+1) + " to " + str(end_idx))
+        st.caption("(" + str(it_per_page) + " plots per page)")
+        return start_idx, end_idx
+
+@st.cache_data
+def generate_minitrace_grid_burden(df, df_trace, trace_x_range, stats_x_range, n_rows = 4, rowheight = 150):
+    with st.container(border=False, height=680):
+        # smart way to fill in by rows (using st columns )
+        cols = st.columns([50, 100] * n_rows)
+        col_pairs = list(zip(cols[::2], cols[1::2]))
+        for i, row in df.iterrows():
+            c_metric, c_plot = col_pairs[i % n_rows]
+            with c_metric:
+                make_metric_items_baseline(row, rowheight)
+            with c_plot:
+                fig = make_mini_trace_baseline(row, rowheight, df_trace, trace_x_range, stats_x_range)
+                with st.container(border=True, height=rowheight):
+                    st.plotly_chart(fig, width="stretch", config={"staticPlot": True}, key = "mini_burd" + str(i))
+
+@st.cache_data
+def generate_minitrace_grid_trend(df, df_trace, trace_x_range, stats_x_range, n_rows = 4, rowheight = 150):
+    with st.container(border=False, height=680):
+        # smart way to fill in by rows (using st columns )
+        cols = st.columns([50, 100] * n_rows)
+        col_pairs = list(zip(cols[::2], cols[1::2]))
+        for i, row in df.iterrows():
+            c_metric, c_plot = col_pairs[i % n_rows]
+            with c_metric:
+                make_metric_items_slope(row, height_row=rowheight)
+            with c_plot: 
+                fig = make_mini_trace_slope(row, rowheight, df_trace, trace_x_range, stats_x_range)
+                with st.container(border=True, height=rowheight):
+                    st.plotly_chart(fig, width="stretch", config={"staticPlot": True}, key = "mini_trend" + str(i))
+
+
+
+
+

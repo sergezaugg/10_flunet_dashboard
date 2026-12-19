@@ -10,13 +10,14 @@
 ========================= */
 
 .block-container {
-    max-width: 1500px;
-    min-width: 1400px;
+    max-width: 1600px;
+    min-width: 1550px;
     padding-left: 2rem;
     padding-right: 2rem;
     margin-left: auto;
     margin-right: auto;
     box-sizing: border-box;
+    height: 90vh; 
 }
 
 [data-testid="stMainBlockContainer"] {
